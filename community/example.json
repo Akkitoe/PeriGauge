@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Example peripheral",
+  "model": "FFFF:EEEE",
+  "usage": "FF21:0001",
+  "kind": "feature",
+  "length": 8,
+  "report": 7,
+  "offset": 3,
+  "maximum": 100,
+  "prefix": "A501"
+}

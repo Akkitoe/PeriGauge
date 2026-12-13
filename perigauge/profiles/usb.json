@@ -1,0 +1,746 @@
+{
+  "046D:C518": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C51A": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C51B": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C521": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C525": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C526": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C52B": {
+    "label": "Logitech HID++ · 最多查询 6 个插槽",
+    "family": "hidpp",
+    "slots": 6
+  },
+  "046D:C52E": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C52F": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C531": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C532": {
+    "label": "Logitech HID++ · 最多查询 6 个插槽",
+    "family": "hidpp",
+    "slots": 6
+  },
+  "046D:C534": {
+    "label": "Logitech HID++ · 最多查询 2 个插槽",
+    "family": "hidpp",
+    "slots": 2
+  },
+  "046D:C535": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C537": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C539": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C53A": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C53D": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C53F": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C541": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C545": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C547": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "046D:C548": {
+    "label": "Logitech HID++ · 最多查询 6 个插槽",
+    "family": "hidpp",
+    "slots": 6
+  },
+  "046D:C54D": {
+    "label": "Logitech HID++ · 最多查询 1 个插槽",
+    "family": "hidpp",
+    "slots": 1
+  },
+  "0B05:18A0": {
+    "label": "ROG Gladius II Wireless",
+    "family": "rog",
+    "mi": 2,
+    "coarse": true
+  },
+  "0B05:18B4": {
+    "label": "ROG Strix Carry",
+    "family": "rog",
+    "mi": 1,
+    "coarse": true
+  },
+  "0B05:18E3": {
+    "label": "ROG Chakram",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:18E5": {
+    "label": "ROG Chakram",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1906": {
+    "label": "ROG Pugio II",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1908": {
+    "label": "ROG Pugio II",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1947": {
+    "label": "ROG Strix Impact II Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": true
+  },
+  "0B05:1949": {
+    "label": "ROG Strix Impact II Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": true
+  },
+  "0B05:195E": {
+    "label": "ROG Keris Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": true
+  },
+  "0B05:1960": {
+    "label": "ROG Keris Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": true
+  },
+  "0B05:1977": {
+    "label": "ROG Spatha X",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1979": {
+    "label": "ROG Spatha X",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:197D": {
+    "label": "ROG Gladius III Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:197F": {
+    "label": "ROG Gladius III Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:19F4": {
+    "label": "TUF Gaming M4 Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A18": {
+    "label": "ROG Chakram X",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A1A": {
+    "label": "ROG Chakram X",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A24": {
+    "label": "ASUS MD200",
+    "family": "rog",
+    "mi": 2,
+    "coarse": false
+  },
+  "0B05:1A57": {
+    "label": "ROG Keris Wireless EVA",
+    "family": "rog",
+    "mi": 0,
+    "coarse": true
+  },
+  "0B05:1A59": {
+    "label": "ROG Keris Wireless EVA",
+    "family": "rog",
+    "mi": 0,
+    "coarse": true
+  },
+  "0B05:1A66": {
+    "label": "ROG Keris Wireless AimPoint",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A68": {
+    "label": "ROG Keris Wireless AimPoint",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A70": {
+    "label": "ROG Gladius III AimPoint",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A72": {
+    "label": "ROG Gladius III AimPoint",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A8D": {
+    "label": "TUF Gaming M4 Wireless",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A92": {
+    "label": "ROG Harpe Ace Aim Lab",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1A94": {
+    "label": "ROG Harpe Ace Aim Lab",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1B0A": {
+    "label": "ROG Gladius III EVA-02",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "0B05:1B0C": {
+    "label": "ROG Gladius III EVA-02",
+    "family": "rog",
+    "mi": 0,
+    "coarse": false
+  },
+  "1532:007A": {
+    "label": "Razer Viper Ultimate",
+    "family": "razer",
+    "transaction": 255,
+    "charge": true
+  },
+  "1532:007B": {
+    "label": "Razer Viper Ultimate",
+    "family": "razer",
+    "transaction": 255,
+    "charge": true
+  },
+  "1532:007C": {
+    "label": "Razer DeathAdder V2 Pro",
+    "family": "razer",
+    "transaction": 63,
+    "charge": true
+  },
+  "1532:007D": {
+    "label": "Razer DeathAdder V2 Pro",
+    "family": "razer",
+    "transaction": 63,
+    "charge": true
+  },
+  "1532:0083": {
+    "label": "Razer Basilisk X HyperSpeed",
+    "family": "razer",
+    "transaction": 255,
+    "charge": false
+  },
+  "1532:0086": {
+    "label": "Razer Basilisk Ultimate",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:0088": {
+    "label": "Razer Basilisk Ultimate",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:008F": {
+    "label": "Razer Naga Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:0090": {
+    "label": "Razer Naga Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:009C": {
+    "label": "Razer DeathAdder V2 X HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": false
+  },
+  "1532:00A5": {
+    "label": "Razer Viper V2 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00A6": {
+    "label": "Razer Viper V2 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00A7": {
+    "label": "Razer Naga V2 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00A8": {
+    "label": "Razer Naga V2 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00AA": {
+    "label": "Razer Basilisk V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00AB": {
+    "label": "Razer Basilisk V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00AF": {
+    "label": "Razer Cobra Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00B0": {
+    "label": "Razer Cobra Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00B4": {
+    "label": "Razer Naga V2 HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": false
+  },
+  "1532:00B6": {
+    "label": "Razer DeathAdder V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00B7": {
+    "label": "Razer DeathAdder V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00B8": {
+    "label": "Razer Viper V3 HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": false
+  },
+  "1532:00B9": {
+    "label": "Razer Basilisk V3 X HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": false
+  },
+  "1532:00C0": {
+    "label": "Razer Viper V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00C1": {
+    "label": "Razer Viper V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00C2": {
+    "label": "Razer DeathAdder V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00C3": {
+    "label": "Razer DeathAdder V3 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00C4": {
+    "label": "Razer DeathAdder V3 HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00C5": {
+    "label": "Razer DeathAdder V3 HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00CC": {
+    "label": "Razer Basilisk V3 Pro 35K",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:00CD": {
+    "label": "Razer Basilisk V3 Pro 35K",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:0258": {
+    "label": "Razer BlackWidow V3 Mini HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:025A": {
+    "label": "Razer BlackWidow V3 Pro",
+    "family": "razer",
+    "transaction": 63,
+    "charge": true
+  },
+  "1532:025C": {
+    "label": "Razer BlackWidow V3 Pro",
+    "family": "razer",
+    "transaction": 159,
+    "charge": true
+  },
+  "1532:0271": {
+    "label": "Razer BlackWidow V3 Mini HyperSpeed",
+    "family": "razer",
+    "transaction": 159,
+    "charge": true
+  },
+  "1532:0290": {
+    "label": "Razer DeathStalker V2 Pro",
+    "family": "razer",
+    "transaction": 159,
+    "charge": true
+  },
+  "1532:0292": {
+    "label": "Razer DeathStalker V2 Pro",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:0296": {
+    "label": "Razer DeathStalker V2 Pro TKL",
+    "family": "razer",
+    "transaction": 159,
+    "charge": true
+  },
+  "1532:0298": {
+    "label": "Razer DeathStalker V2 Pro TKL",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:02B9": {
+    "label": "Razer BlackWidow V4 Mini HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "1532:02BA": {
+    "label": "Razer BlackWidow V4 Mini HyperSpeed",
+    "family": "razer",
+    "transaction": 159,
+    "charge": true
+  },
+  "1532:02D5": {
+    "label": "Razer BlackWidow V4 Tenkeyless HyperSpeed",
+    "family": "razer",
+    "transaction": 159,
+    "charge": true
+  },
+  "1532:02D7": {
+    "label": "Razer BlackWidow V4 Tenkeyless HyperSpeed",
+    "family": "razer",
+    "transaction": 31,
+    "charge": true
+  },
+  "320F:5055": {
+    "label": "VGN / ATK 无线键盘",
+    "family": "weisheng"
+  },
+  "320F:5088": {
+    "label": "VGN / ATK 无线键盘",
+    "family": "weisheng"
+  },
+  "3554:F502": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:F503": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:F505": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:F506": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:F50A": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:F50B": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB3D": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB3E": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB49": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB4A": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB4B": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB50": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB51": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB52": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB53": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB54": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB55": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB56": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB57": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB58": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "3554:FB59": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "35BB:A00B": {
+    "label": "HECATE G5 Max · 2.4G",
+    "family": "hecate"
+  },
+  "35BB:A211": {
+    "label": "HECATE G5 Max · USB",
+    "family": "hecate"
+  },
+  "3654:6901": {
+    "label": "DARKRIM SHADOW",
+    "family": "darkrim"
+  },
+  "372E:10AC": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 32
+  },
+  "372E:10AD": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 32
+  },
+  "373B:1028": {
+    "label": "VGN / ATK 无线键盘",
+    "family": "weisheng"
+  },
+  "373B:1029": {
+    "label": "VGN / ATK 无线键盘",
+    "family": "weisheng"
+  },
+  "373B:1216": {
+    "label": "ATK / VXE NANO",
+    "family": "nano"
+  },
+  "391D:1005": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "391D:101D": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "391D:102D": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "391D:1032": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "391D:1034": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "391D:1A05": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "391D:1A1A": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "391D:1A2F": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 8
+  },
+  "9981:6002": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 32
+  },
+  "9981:7002": {
+    "label": "VGN / VXE 无线鼠标",
+    "family": "mouseenc",
+    "rid": 32
+  }
+}

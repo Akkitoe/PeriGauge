@@ -1,0 +1,60 @@
+name: Windows checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+      - name: Offline protocol tests
+        run: python -m unittest discover -v
+      - name: Verify generated compatibility table
+        run: python -m scripts.compatibility --check
+      - name: Check CLI and dashboard imports
+        run: |
+          python -m perigauge --version
+          python -c "import perigauge.gui"
+      - name: Build and validate distribution
+        if: matrix.python == '3.14'
+        run: |
+          python -m pip install build ruff
+          ruff check .
+          python -m build --wheel
+          python -m pip install --no-deps (Get-ChildItem dist/*.whl).FullName
+          Set-Location $env:RUNNER_TEMP
+          python -I -m perigauge --version
+          python -I -c "import perigauge.gui"
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.14'
+        with:
+          name: perigauge-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+      - name: Build portable app
+        if: matrix.python == '3.13'
+        run: |
+          python -m pip install pyinstaller==6.22.3
+          python -m scripts.freeze
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.13'
+        with:
+          name: perigauge-windows
+          path: dist/*.exe
+          if-no-files-found: error

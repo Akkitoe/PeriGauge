@@ -1,0 +1,216 @@
+"""History, private integration settings and local notifications."""
+
+from __future__ import annotations
+
+import sqlite3
+import time
+import tkinter as tk
+from tkinter import messagebox, ttk
+
+from .gui import BG, CARD, FAINT, MINT, button, label
+from .insights import History, estimate
+from .local_api import Loopback
+
+
+def popup(app, rows):
+    w = tk.Toplevel(app.root, bg=CARD)
+    w.title("PeriGauge · 电量提醒")
+    w.attributes("-topmost", True)
+    label(w, "电量偏低", 11, "#ffa573", True).pack(anchor="w", padx=16, pady=(12, 4))
+    for row in rows:
+        label(w, f"{row.name}   {row.display}", 10, wraplength=340).pack(
+            anchor="w", padx=16, pady=(0, 6)
+        )
+    button(w, "知道了", w.destroy).pack(side="right", padx=14, pady=(3, 12))
+    w.update_idletasks()
+    w.geometry(
+        f"+{max(0, w.winfo_screenwidth() - w.winfo_reqwidth() - 34)}+{max(0, w.winfo_screenheight() - w.winfo_reqheight() - 100)}"
+    )
+    w.after(12000, w.destroy)
+
+
+class Insights:
+    def __init__(self, app):
+        self.app = app
+        w = self.win = tk.Toplevel(app.root, bg=BG)
+        w.title("PeriGauge · 续航与提醒")
+        w.geometry("730x600")
+        wrap = tk.Frame(w, bg=BG)
+        wrap.pack(fill="both", expand=True, padx=22, pady=18)
+        label(wrap, "电量历史", 16, MINT, True).pack(anchor="w")
+        bar = tk.Frame(wrap, bg=BG)
+        bar.pack(fill="x", pady=10)
+        self.device = ttk.Combobox(bar, state="readonly", width=43)
+        self.device.pack(side="left", ipady=3)
+        self.period = ttk.Combobox(
+            bar, state="readonly", values=["24 小时", "7 天", "30 天"], width=10
+        )
+        self.period.current(0)
+        self.period.pack(side="left", padx=10, ipady=3)
+        for field in (self.device, self.period):
+            field.bind("<<ComboboxSelected>>", lambda _: self.chart())
+        button(bar, "清空历史", self.clear).pack(side="right")
+        self.graph = tk.Canvas(wrap, height=184, width=680, bg=CARD, highlightthickness=0)
+        self.graph.pack(fill="x")
+        self.note = label(wrap, "", 10, FAINT, wraplength=670, justify="left")
+        self.note.pack(fill="x", pady=10)
+        self.save_history = tk.BooleanVar(value=app.options.history)
+        tk.Checkbutton(
+            wrap,
+            text="在此电脑记录实时电量，最多保留 30 天",
+            variable=self.save_history,
+            bg=BG,
+            fg=FAINT,
+            activebackground=BG,
+            activeforeground=MINT,
+            selectcolor=CARD,
+            font=("Microsoft YaHei UI", 10),
+        ).pack(anchor="w")
+        bar = tk.Frame(wrap, bg=BG)
+        bar.pack(fill="x", pady=(6, 12))
+        label(bar, "低电量提醒").pack(side="left")
+        self.limit = ttk.Spinbox(bar, from_=0, to=99, width=6)
+        self.limit.set(str(app.options.threshold))
+        self.limit.pack(side="left", padx=8, ipady=3)
+        label(bar, "%  ·  0 关闭提醒", 9, FAINT).pack(side="left")
+        button(bar, "应用设置", self.apply, True).pack(side="right")
+        bar = tk.Frame(wrap, bg=BG)
+        bar.pack(fill="x", pady=4)
+        label(bar, "本机 API", 12, MINT, True).pack(side="left")
+        self.toggle = button(bar, "", self.api)
+        self.toggle.pack(side="right")
+        self.copy = button(bar, "复制 PowerShell 命令", self.copy_command)
+        self.copy.pack(side="right", padx=8)
+        self.endpoint = label(wrap, "", 9, FAINT, wraplength=670, justify="left")
+        self.endpoint.pack(fill="x", pady=4)
+        self.sync()
+        self.chart()
+
+    def sync(self):
+        service = self.app.api
+        self.toggle.configure(text="关闭 API" if service else "本次开启")
+        self.copy.configure(state="normal" if service else "disabled")
+        self.endpoint["text"] = (
+            service.url + "   ·   复制的命令含本次访问令牌，请勿分享。"
+            if service
+            else "仅监听 127.0.0.1，提供只读电量快照。程序退出后令牌失效，重启时默认关闭。"
+        )
+
+    def api(self):
+        if self.app.api:
+            self.app.api.close()
+            self.app.api = None
+        else:
+            try:
+                self.app.api = Loopback()
+                self.app.api.update(self.app.snapshot.rows, self.app.stamp)
+            except OSError:
+                self.endpoint["text"] = "启动失败，请检查本地网络权限。"
+                return
+        self.sync()
+
+    def copy_command(self):
+        service = self.app.api
+        if service:
+            self.win.clipboard_clear()
+            self.win.clipboard_append(
+                "Invoke-RestMethod '"
+                + service.url
+                + "' -Headers @{Authorization='Bearer "
+                + service.token
+                + "'}"
+            )
+            self.endpoint["text"] = "已复制本机查询命令，内含访问令牌。请勿发送给他人。"
+
+    def apply(self):
+        try:
+            n = int(self.limit.get())
+            if not 0 <= n <= 99:
+                raise ValueError
+        except ValueError:
+            self.note["text"] = "提醒阈值应在 0 到 99 之间。"
+            return
+        opts = self.app.options
+        old = opts.history, opts.threshold
+        try:
+            opts.history = self.save_history.get()
+            opts.threshold = n
+            if opts.history and not self.app.history:
+                self.app.history = History()
+            opts.persist()
+        except (OSError, sqlite3.Error):
+            opts.history, opts.threshold = old
+            self.note["text"] = "设置保存失败。"
+            return
+        if n != old[1]:
+            self.app.alerts.sent.clear()
+        self.app.request()
+        self.chart()
+        self.note["text"] = "设置已保存。 " + self.note["text"]
+
+    def clear(self):
+        if messagebox.askyesno("清空历史", "删除所有设备的本地电量记录？", parent=self.win):
+            try:
+                if not self.app.history:
+                    self.app.history = History()
+                self.app.history.erase()
+                self.chart()
+            except (OSError, sqlite3.Error):
+                self.note["text"] = "无法清空历史。"
+
+    def chart(self):
+        rows = [r for r in self.app.snapshot.rows if r.state == "live" and r.level is not None]
+        old = self.device.get()
+        self.device["values"] = [f"{r.name} · {r.key[:5]}" for r in rows]
+        if rows:
+            self.device.current(next((n for n, r in enumerate(rows) if old.endswith(r.key[:5])), 0))
+        else:
+            self.device.set("")
+        canvas = self.graph
+        canvas.delete("all")
+        history = self.app.history
+        if not self.app.options.history or not rows or history is None:
+            canvas.create_text(
+                340, 92, text="启用记录后，连接有实时百分比的设备即可查看曲线", fill=FAINT
+            )
+            self.note["text"] = (
+                "设备名称和蓝牙记录不会写入历史。关闭记录可暂停采样，清空可删除已有数据。"
+            )
+            return
+        row = rows[self.device.current()]
+        hours = (24, 168, 720)[self.period.current()]
+        now = time.time()
+        try:
+            samples = history.series(row.key, hours, now)
+        except sqlite3.Error:
+            self.note["text"] = "无法读取历史数据。"
+            return
+        for pct in (0, 25, 50, 75, 100):
+            y = 150 - 1.3 * pct
+            canvas.create_text(40, y, text=f"{pct}%", fill=FAINT, anchor="e")
+            canvas.create_line(50, y, 658, y, fill="#35455c")
+        canvas.create_text(50, 169, text=self.period.get() + "前", anchor="w", fill=FAINT)
+        canvas.create_text(658, 169, text="现在", anchor="e", fill=FAINT)
+        last = None
+        for stamp, pct, power in samples:
+            x = 658 - (now - stamp) * 608 / (3600 * hours)
+            y = 150 - pct * 1.3
+            color = "#8cb6ff" if power else MINT
+            if last and stamp - last[0] <= 2400:
+                canvas.create_line(last[1], last[2], x, y, width=2, fill=color)
+            else:
+                canvas.create_oval(x - 2, y - 2, x + 2, y + 2, fill=color, outline="")
+            last = stamp, x, y
+        hours_left = (
+            estimate(samples)
+            if samples and now - samples[-1][0] <= 2400 and not row.charging
+            else None
+        )
+        info = (
+            "充电中"
+            if row.charging
+            else f"按近期耗电速度估算，剩余约 {hours_left:g} 小时"
+            if hours_left is not None
+            else "需连续放电至少 30 分钟、4 个样本且下降至少 3 个百分点"
+        )
+        self.note["text"] = f"{len(samples)} 个样本  ·  当前 {row.display}  ·  {info}"

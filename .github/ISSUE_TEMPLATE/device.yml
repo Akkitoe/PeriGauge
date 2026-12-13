@@ -1,0 +1,33 @@
+name: 申请适配或反馈读数
+description: 提交一台设备的必要信息
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: 仅提供目标设备的信息。请勿上传完整 --json 结果、原始 HID 报文、序列号、用户名、蓝牙地址或设备路径。
+  - type: input
+    id: device
+    attributes:
+      label: 品牌、完整型号与连接方式
+      placeholder: 例如某款鼠标，2.4G 接收器
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows、Python、PeriGauge 版本
+    validations:
+      required: true
+  - type: textarea
+    id: descriptor
+    attributes:
+      label: 目标设备的 VID/PID 与接口
+      description: 运行 python -m perigauge --diagnose，仅粘贴目标设备的对象。蓝牙设备可跳过。
+      render: json
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 实际表现与预期结果
+      description: 请说明设备是否唤醒，是否充电，厂商软件显示什么，以及能否重复出现。
+    validations:
+      required: true
