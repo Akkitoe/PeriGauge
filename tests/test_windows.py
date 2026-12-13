@@ -32,6 +32,18 @@ def endpoint():
 
 
 class WindowsTests(unittest.TestCase):
+    def test_shortcut_icon_loads_at_small_and_large_sizes(self):
+        import ctypes as c
+        from pathlib import Path
+
+        path = Path(tray.__file__).with_name("perigauge.ico")
+        loader = c.windll.user32.LoadImageW
+        loader.restype = c.c_void_p
+        for size in (16, 20, 32, 48, 256):
+            handle = loader(None, str(path), 1, size, size, 0x10)
+            self.assertTrue(handle)
+            tray.destroy_icon(handle)
+
     def test_tray_icon_fits_system_small_icon_slot(self):
         # Inspect the actual Windows HICON, including a 125% taskbar slot.
         import ctypes as c

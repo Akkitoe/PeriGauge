@@ -13,13 +13,29 @@ def launch():
         import tkinter as tk
         from tkinter.scrolledtext import ScrolledText
 
+        from perigauge.design import BG, INK, LIME, MONO, section, setup
         from perigauge.display import enable_dpi
 
         enable_dpi()
 
         page = tk.Tk()
+        setup(page)
+        section(page, "LICENSES", "开源许可")
         page.title("PeriGauge · Licenses")
-        box = ScrolledText(page, wrap="word", width=98, height=36)
+        box = ScrolledText(
+            page,
+            wrap="word",
+            width=98,
+            height=36,
+            bg=BG,
+            fg=INK,
+            selectbackground=LIME,
+            selectforeground=BG,
+            font=(MONO, 10),
+            padx=14,
+            pady=10,
+            bd=0,
+        )
         box.pack(fill="both", expand=True)
         box.insert("end", (root / "licenses.txt").read_text(encoding="utf8"))
         box.configure(state="disabled")

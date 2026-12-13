@@ -62,6 +62,8 @@ if ($env:PG_MODE -eq 'remove') {
 } else {
     $l.TargetPath = $env:PG_EXE
     $l.WorkingDirectory = $env:PG_DIR
+    $l.IconLocation = $env:PG_ICON + ',0'
+    $l.Description = 'PeriGauge'
     $l.Arguments = [string]$env:PG_ARGS
     $l.Save()
 }
@@ -71,6 +73,7 @@ if ($env:PG_MODE -eq 'remove') {
         PG_EXE=str(exe),
         PG_LINK=str(link),
         PG_DIR=str(directory),
+        PG_ICON=str(app if frozen else Path(__file__).with_name("perigauge.ico").resolve()),
         PG_ARGS=" ".join(args),
         PG_MODE="create" if enabled else "remove",
     )
@@ -93,13 +96,17 @@ def activate_existing():
     return bool(window and post(window, RESTORE, 0, 0))
 
 
-def icon(level, badge):
+def icon(level, badge, threshold=20):
     # Seven-segment numerals on an opaque 32-bit tile. Alpha avoids dependence
     # on light/dark taskbar theme. Each icon can be destroyed after Shell copies it.
     size = ui.GetSystemMetrics(49) or 16  # SM_CXSMICON
     pixels = (U * (size * size))()
-    ink = 0xFFFFAD68 if level is not None and level <= 20 else 0xFF80F2D0
-    bg = 0xFF203649 if not badge else 0xFF423460
+    accent = (
+        0xFFBABBB7
+        if level is None
+        else (0xFFFF4427 if threshold and level <= threshold else 0xFFCFFF00)
+    )
+    ink, bg = (0xFF050505, accent) if badge else (accent, 0xFF050505)
 
     def rect(x, y, w, h, color):
         # Snap both edges directly to the taskbar grid instead of resampling an icon.
@@ -148,6 +155,7 @@ def shell_icon(window, slot, action, handle=None, tip=""):
 class Tray:
     def __init__(self, show, refresh):
         self.icons = set()
+        self.threshold = 20
         self.rows = []
         self.window = make_window(0, "Static", title, 0, 0, 0, 0, 0, None, None, None, None)
         if not self.window:
@@ -178,7 +186,11 @@ class Tray:
         current = set()
         live = [r for r in rows if r.state in ("live", "unavailable")]
         for slot, item in enumerate(live or [None], 1):
-            handle = icon(item.level if item else None, slot % 2 == 0)
+            handle = icon(
+                item.level if item else None,
+                slot % 2 == 0,
+                0 if item and item.charging else self.threshold,
+            )
             if not handle:
                 continue
             try:

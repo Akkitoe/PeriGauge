@@ -7,22 +7,39 @@ import time
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from .design import (
+    BG,
+    CARD,
+    FAINT,
+    FONT,
+    INK,
+    LIME,
+    MONO,
+    RED,
+    button,
+    check,
+    label,
+    section,
+    window_style,
+)
 from .display import pixels, size_window
-from .gui import BG, CARD, FAINT, MINT, button, label
 from .insights import History, estimate
 from .local_api import Loopback
 
 
 def popup(app, rows):
-    w = tk.Toplevel(app.root, bg=CARD)
+    w = tk.Toplevel(app.root, bg=BG)
+    window_style(w)
     w.title("PeriGauge · 电量提醒")
     w.attributes("-topmost", True)
-    label(w, "电量偏低", 11, "#ffa573", True).pack(anchor="w", padx=16, pady=(12, 4))
+    heading = tk.Frame(w, bg=BG)
+    heading.pack(fill="x", padx=16, pady=(10, 4))
+    section(heading, "LOW", "电量偏低", RED)
     for row in rows:
-        label(w, f"{row.name}   {row.display}", 10, wraplength=pixels(w, 340)).pack(
+        label(w, f"{row.name}   {row.display}", 12, INK, True, wraplength=pixels(w, 340)).pack(
             anchor="w", padx=16, pady=(0, 6)
         )
-    button(w, "知道了", w.destroy).pack(side="right", padx=14, pady=(3, 12))
+    button(w, "知道了", w.destroy, True).pack(side="right", padx=14, pady=(3, 12))
     w.update_idletasks()
     w.geometry(
         f"+{max(0, w.winfo_screenwidth() - w.winfo_reqwidth() - 34)}+{max(0, w.winfo_screenheight() - w.winfo_reqheight() - 100)}"
@@ -35,16 +52,17 @@ class Insights:
         self.app = app
         w = self.win = tk.Toplevel(app.root, bg=BG)
         w.title("PeriGauge · 续航与提醒")
-        size_window(w, 730, 600, 700, 580)
+        window_style(w)
+        size_window(w, 730, 680, 700, 620)
         wrap = tk.Frame(w, bg=BG)
         wrap.pack(fill="both", expand=True, padx=22, pady=18)
-        label(wrap, "电量历史", 16, MINT, True).pack(anchor="w")
+        section(wrap, "POWER", "续航与提醒")
         bar = tk.Frame(wrap, bg=BG)
         bar.pack(fill="x", pady=10)
-        self.device = ttk.Combobox(bar, state="readonly", width=43)
+        self.device = ttk.Combobox(bar, state="readonly", width=38, font=(FONT, 10))
         self.device.pack(side="left", ipady=3)
         self.period = ttk.Combobox(
-            bar, state="readonly", values=["24 小时", "7 天", "30 天"], width=10
+            bar, state="readonly", values=["24 小时", "7 天", "30 天"], width=10, font=(FONT, 10)
         )
         self.period.current(0)
         self.period.pack(side="left", padx=10, ipady=3)
@@ -58,28 +76,18 @@ class Insights:
         self.note = label(wrap, "", 10, FAINT, wraplength=pixels(w, 670), justify="left")
         self.note.pack(fill="x", pady=10)
         self.save_history = tk.BooleanVar(value=app.options.history)
-        tk.Checkbutton(
-            wrap,
-            text="在此电脑记录实时电量，最多保留 30 天",
-            variable=self.save_history,
-            bg=BG,
-            fg=FAINT,
-            activebackground=BG,
-            activeforeground=MINT,
-            selectcolor=CARD,
-            font=("Microsoft YaHei UI", 10),
-        ).pack(anchor="w")
+        check(wrap, "在此电脑记录实时电量，最多保留 30 天", self.save_history).pack(anchor="w")
         bar = tk.Frame(wrap, bg=BG)
         bar.pack(fill="x", pady=(6, 12))
         label(bar, "低电量提醒").pack(side="left")
-        self.limit = ttk.Spinbox(bar, from_=0, to=99, width=6)
+        self.limit = ttk.Spinbox(bar, from_=0, to=99, width=6, font=(MONO, 12, "bold"))
         self.limit.set(str(app.options.threshold))
         self.limit.pack(side="left", padx=8, ipady=3)
         label(bar, "%  ·  0 关闭提醒", 9, FAINT).pack(side="left")
         button(bar, "应用设置", self.apply, True).pack(side="right")
         bar = tk.Frame(wrap, bg=BG)
         bar.pack(fill="x", pady=4)
-        label(bar, "本机 API", 12, MINT, True).pack(side="left")
+        label(bar, "本机 API", 12, LIME, True).pack(side="left")
         self.toggle = button(bar, "", self.api)
         self.toggle.pack(side="right")
         self.copy = button(bar, "复制 PowerShell 命令", self.copy_command)
@@ -184,7 +192,11 @@ class Insights:
         history = self.app.history
         if not self.app.options.history or not rows or history is None:
             canvas.create_text(
-                340, 92, text="启用记录后，连接有实时百分比的设备即可查看曲线", fill=FAINT
+                340,
+                92,
+                text="启用记录后，连接有实时百分比的设备即可查看曲线",
+                font=(FONT, 10),
+                fill=FAINT,
             )
             self.note["text"] = (
                 "设备名称和蓝牙记录不会写入历史。关闭记录可暂停采样，清空可删除已有数据。"
@@ -201,8 +213,8 @@ class Insights:
             return
         for pct in (0, 25, 50, 75, 100):
             y = 150 - 1.3 * pct
-            canvas.create_text(40, y, text=f"{pct}%", fill=FAINT, anchor="e")
-            canvas.create_line(50, y, 658, y, fill="#35455c")
+            canvas.create_text(40, y, text=f"{pct}%", font=(MONO, 10), fill=FAINT, anchor="e")
+            canvas.create_line(50, y, 658, y, fill="#444642")
         canvas.create_text(50, 169, text=self.period.get() + "前", anchor="w", fill=FAINT)
         canvas.create_text(658, 169, text="现在", anchor="e", fill=FAINT)
         last = None
@@ -210,7 +222,7 @@ class Insights:
         for stamp, pct, power in samples:
             x = 658 - (now - stamp) * 608 / (3600 * hours)
             y = 150 - pct * 1.3
-            color = "#8cb6ff" if power else MINT
+            color = INK if power else LIME
             if last and stamp - last[0] <= 2400:
                 canvas.create_line(last[1], last[2], x, y, width=stroke, fill=color)
             else:

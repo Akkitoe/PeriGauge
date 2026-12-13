@@ -9,6 +9,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from . import adapters, library, native, protocols
 from .core import model_id
+from .design import BG, FAINT, FONT, LIME, button, label, section, window_style
 from .display import pixels, size_window
 
 
@@ -34,20 +35,20 @@ def candidates(ports):
 
 class Wizard:
     def __init__(self, app):
-        from .gui import BG, FAINT, MINT, button, label
 
         self.app = app
         w = self.win = tk.Toplevel(app.root, bg=BG)
         w.title("PeriGauge · 社区协议库")
-        size_window(w, 730, 620, 700, 600)
+        window_style(w)
+        size_window(w, 730, 710, 700, 667)
         wrap = tk.Frame(w, bg=BG)
         wrap.pack(fill="both", expand=True, padx=22, pady=16)
-        label(wrap, "社区协议库", 16, MINT, True).pack(anchor="w")
+        section(wrap, "PROFILES", "社区协议库")
         label(
             wrap, "内置协议可直接使用。自定义配置仅适用于未收录的 USB 厂商接口。", 10, FAINT
         ).pack(anchor="w", pady=(2, 8))
         self.entries = []
-        self.catalog = ttk.Combobox(wrap, state="readonly")
+        self.catalog = ttk.Combobox(wrap, state="readonly", font=(FONT, 10))
         self.catalog.pack(fill="x", ipady=3)
         self.catalog.bind("<<ComboboxSelected>>", lambda _: self.select())
         manage = tk.Frame(wrap, bg=BG)
@@ -59,11 +60,11 @@ class Wizard:
             ("移除用户配置", self.remove),
         ]:
             button(manage, text, fn).pack(side="left", padx=(0, 6))
-        label(wrap, "1   选择报告", 11, MINT, True).pack(anchor="w", pady=(5, 4))
-        self.choice = ttk.Combobox(wrap, state="readonly")
+        label(wrap, "01   /   选择报告", 11, LIME, True).pack(anchor="w", pady=(5, 4))
+        self.choice = ttk.Combobox(wrap, state="readonly", font=(FONT, 10))
         self.choice.pack(fill="x", ipady=3)
         self.choice.bind("<<ComboboxSelected>>", lambda _: self.choose_report())
-        label(wrap, "2   填写取值规则", 11, MINT, True).pack(anchor="w", pady=(16, 6))
+        label(wrap, "02   /   填写取值规则", 11, LIME, True).pack(anchor="w", pady=(16, 6))
         grid = tk.Frame(wrap, bg=BG)
         grid.pack(fill="x")
         self.inputs = {}
@@ -78,7 +79,7 @@ class Wizard:
             var = tk.StringVar(value=default)
             self.inputs[key] = var
             label(grid, title, 9, FAINT).grid(row=2 * (i // 2), column=i % 2, sticky="w")
-            ttk.Entry(grid, textvariable=var, font=("Segoe UI", 11)).grid(
+            ttk.Entry(grid, textvariable=var, font=(FONT, 10)).grid(
                 row=2 * (i // 2) + 1, column=i % 2, sticky="ew", padx=(0, 10), pady=(2, 6)
             )
         grid.columnconfigure((0, 1), weight=1)
@@ -88,7 +89,9 @@ class Wizard:
             9,
             FAINT,
         ).pack(anchor="w", pady=4)
-        label(wrap, "3   对照厂商电量验证，再保存", 11, MINT, True).pack(anchor="w", pady=(10, 4))
+        label(wrap, "03   /   对照厂商电量验证，再保存", 11, LIME, True).pack(
+            anchor="w", pady=(10, 4)
+        )
         self.note = label(wrap, "正在枚举接口…", 10, wraplength=pixels(w, 675), justify="left")
         self.note.pack(fill="x")
         foot = tk.Frame(wrap, bg=BG)

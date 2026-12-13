@@ -7,19 +7,14 @@ from queue import Empty, SimpleQueue
 from threading import Thread
 from tkinter import messagebox, ttk
 
-from . import tray
+from . import __version__, tray
 from .adapters import discover
 from .core import Snapshot
+from .design import BG, FAINT, FONT, INK, LIME, button, check, label, masthead, setup
 from .display import enable_dpi, pixels, size_window
 from .insights import Alerts, History, Options
+from .readout import Readout
 
-BG = "#101721"
-CARD = "#1b2635"
-INK = "#f2f6fa"
-FAINT = "#acbbce"
-MINT = "#61e4c1"
-BLUE = "#86baff"
-FONT = "Microsoft YaHei UI"
 INTERVALS = {
     "手动刷新": 0,
     "30 秒": 30,
@@ -31,36 +26,6 @@ INTERVALS = {
     "30 分钟": 1800,
 }
 TABS = {"设备电量": ("live", "unavailable"), "蓝牙记录": ("cached",), "未支持": ("unsupported",)}
-
-
-def label(parent, text, size=10, color=INK, bold=False, **opts):
-    return tk.Label(
-        parent,
-        text=text,
-        font=(FONT, size, "bold" if bold else "normal"),
-        fg=color,
-        bg=parent["bg"],
-        anchor="w",
-        **opts,
-    )
-
-
-def button(parent, text, command, active=False):
-    return tk.Button(
-        parent,
-        text=text,
-        command=command,
-        bd=0,
-        padx=pixels(parent, 14),
-        pady=pixels(parent, 6),
-        cursor="hand2",
-        font=(FONT, 10, "bold"),
-        fg=BG if active else INK,
-        bg=MINT if active else "#29394e",
-        activebackground=BLUE,
-        activeforeground=BG,
-        relief="flat",
-    )
 
 
 class Dashboard:
@@ -87,76 +52,87 @@ class Dashboard:
         self.tray = None
         self.resident = tk.BooleanVar(value=hidden)
         self.login = tk.BooleanVar(value=tray.startup_path().exists())
-        root.title("PeriGauge · 外设电量")
-        root.configure(bg=BG)
-        size_window(root, 794, 602, 760, 510)
+        faces = setup(root)
+        root.title(
+            f"PeriGauge    /    {__version__}" + ("    /    仅标准协议" if standard_only else "")
+        )
+        size_window(root, 710, 850, 700, 620)
         root.protocol("WM_DELETE_WINDOW", self.dismiss)
         if hidden:
             root.withdraw()
-        header = tk.Frame(root, bg=BG)
-        margin = pixels(root, 24)
-        header.pack(fill="x", padx=margin, pady=(pixels(root, 20), pixels(root, 14)))
-        label(header, "PeriGauge", 20, MINT, True).pack(side="left")
-        label(header, "仅标准协议" if standard_only else "外设电量", 11, FAINT).pack(
-            side="left", padx=12
-        )
-        self.refresh = button(header, "立即刷新", self.request, True)
-        self.refresh.pack(side="right")
-        self.interval = ttk.Combobox(
-            header, values=list(INTERVALS), width=9, state="readonly", font=(FONT, 10)
-        )
-        self.interval.set(next(k for k, v in INTERVALS.items() if v == self.options.interval))
-        self.interval.pack(side="right", padx=12)
-        self.interval.bind("<<ComboboxSelected>>", lambda _: self.interval_changed())
+
+        def px(n):
+            return pixels(root, n)
+
+        margin = px(21)
+        self.header = tk.Canvas(root, bg=BG, highlightthickness=0, height=px(142))
+        self.header.pack(fill="x", padx=margin, pady=(px(7), 0))
+        self.header.bind("<Configure>", lambda e: masthead(self.header, e.width, e.height))
+        root.bind("<Configure>", self.resize)
+
         self.tabs = {}
         bar = tk.Frame(root, bg=BG)
-        bar.pack(fill="x", padx=margin)
-        for title in TABS:
-            b = button(bar, title, lambda t=title: self.select(t))
-            b.pack(side="left", padx=(0, 6))
-            self.tabs[title] = b
-        button(bar, "续航与提醒", self.show_insights).pack(side="right")
-        button(bar, "协议库与向导", self.show_wizard).pack(side="right", padx=7)
-        self.hint = label(root, "", 9, FAINT)
-        self.hint.pack(fill="x", padx=margin, pady=pixels(root, 10))
+        bar.pack(fill="x", padx=margin, pady=(px(5), px(12)))
+        for i, title in enumerate((*TABS, "协议库", "续航与提醒")):
+            if title in TABS:
+
+                def command(t=title):
+                    self.select(t)
+            else:
+                command = self.show_wizard if title == "协议库" else self.show_insights
+            b = button(bar, title, command)
+            b.configure(font=(FONT, 12, "bold"), bg=BG, padx=px(7), pady=px(3))
+            bar.columnconfigure(i, weight=1)
+            b.grid(row=0, column=i, sticky="w" if i == 0 else "e" if i == 4 else "")
+            if title in TABS:
+                self.tabs[title] = b
 
         footer = tk.Frame(root, bg=BG)
-        footer.pack(fill="x", side="bottom", padx=margin, pady=(10, pixels(root, 18)))
-        self.status = label(footer, "正在查找设备…", 9, FAINT)
-        self.status.pack(fill="x", pady=(0, 10))
+        footer.pack(fill="x", side="bottom", padx=margin, pady=(px(4), px(10)))
+        strip = tk.Frame(footer, bg=LIME)
+        strip.pack(fill="x")
+        self.refresh = button(strip, "⟳   立即刷新    [ F5 ]", self.request, True)
+        self.refresh.configure(font=(FONT, 13, "bold"), anchor="w", pady=px(7))
+        self.refresh.pack(side="left", fill="both", expand=True)
+        self.interval = ttk.Combobox(
+            strip,
+            values=list(INTERVALS),
+            width=9,
+            state="readonly",
+            font=(FONT, 12, "bold"),
+            style="Refresh.TCombobox",
+            justify="right",
+            cursor="hand2",
+        )
+        self.interval.set(next(k for k, v in INTERVALS.items() if v == self.options.interval))
+        self.interval.pack(side="right", padx=px(8))
+        self.interval.bind("<<ComboboxSelected>>", lambda _: self.interval_changed())
+
+        actions = tk.Frame(footer, bg=BG)
+        actions.pack(fill="x", pady=(px(8), 0))
         for name, var, cmd in (
             ("常驻托盘", self.resident, self.toggle),
             ("登录时启动", self.login, self.autostart),
         ):
-            tk.Checkbutton(
-                footer,
-                text=name,
-                variable=var,
-                command=cmd,
-                bg=BG,
-                fg=INK,
-                selectcolor=CARD,
-                activebackground=BG,
-                activeforeground=INK,
-                font=(FONT, 10),
-                cursor="hand2",
-            ).pack(side="left", padx=(0, 14))
-        button(footer, "退出", self.quit).pack(side="right")
-        button(footer, "创建桌面快捷方式", self.desktop).pack(side="right", padx=8)
-
+            check(actions, name, var, cmd).pack(side="left", padx=(0, px(14)))
+        for title, cmd in (("退出", self.quit), ("创建桌面快捷方式", self.desktop)):
+            action = button(actions, title, cmd)
+            action.configure(bg=BG, padx=px(6))
+            action.pack(side="right", padx=(px(10), 0))
+        code = tk.Canvas(actions, width=px(66), height=px(13), highlightthickness=0, bg=BG)
+        code.pack(expand=True)
+        for x in (1, 4, 6, 8, 12, 16, 19, 21, 25, 27, 30, 34, 39, 41, 44, 48, 51, 54, 56, 60, 64):
+            code.create_line(px(x), 0, px(x), px(13), fill=INK, width=px(2 if x % 4 == 0 else 1))
+        self.status = label(footer, "正在查找设备…", 9, FAINT)
+        self.status.pack(fill="x")
+        self.status.configure(anchor="w")
+        self.hint = label(footer, "", 9, FAINT)
         body = tk.Frame(root, bg=BG)
-        body.pack(fill="both", expand=True, padx=(margin, margin // 2))
-        self.canvas = tk.Canvas(body, bg=BG, highlightthickness=0)
-        scrollbar = ttk.Scrollbar(body, orient="vertical", command=self.canvas.yview)
-        scrollbar.pack(side="right", fill="y")
+        body.pack(fill="both", expand=True, padx=margin)
+        self.canvas = Readout(body, faces, self.detail)
+        self.scrollbar = ttk.Scrollbar(body, orient="vertical", command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.scrolled)
         self.canvas.pack(side="left", fill="both", expand=True)
-        self.canvas.configure(yscrollcommand=scrollbar.set)
-        self.list = tk.Frame(self.canvas, bg=BG)
-        window = self.canvas.create_window(0, 0, window=self.list, anchor="nw")
-        self.list.bind(
-            "<Configure>", lambda _: self.canvas.configure(scrollregion=self.canvas.bbox("all"))
-        )
-        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(window, width=e.width))
         root.bind("<MouseWheel>", self.scroll)
         root.bind("<F5>", lambda _: self.request())
         try:
@@ -223,8 +199,31 @@ class Dashboard:
         if not self.closing:
             self.root.after(150, self.process_events)
 
+    def resize(self, event):
+        if event.widget is self.root:
+            target = min(round(event.width * 0.21), round(event.height * 0.17))
+            if self.header.winfo_reqheight() != target:
+                self.header.configure(height=target)
+
+    def scrolled(self, first, last):
+        self.scrollbar.set(first, last)
+        if float(last) - float(first) < 0.99999:
+            if not self.scrollbar.winfo_manager():
+                self.scrollbar.pack(side="right", fill="y", before=self.canvas)
+        elif self.scrollbar.winfo_manager():
+            self.scrollbar.pack_forget()
+
+    def detail(self, text):
+        if text:
+            self.hint.configure(text=text)
+            self.hint.pack(fill="x")
+            self.status.pack_forget()
+        elif self.hint.winfo_manager():
+            self.hint.pack_forget()
+            self.status.pack(fill="x")
+
     def scroll(self, e):
-        if self.list.winfo_height() > self.canvas.winfo_height() and e.widget != self.interval:
+        if e.widget != self.interval and self.canvas.yview() != (0.0, 1.0):
             self.canvas.yview_scroll(-int(e.delta / 120), "units")
 
     def select(self, title):
@@ -233,70 +232,25 @@ class Dashboard:
         self.render()
 
     def render(self):
-        for widget in self.list.winfo_children():
-            widget.destroy()
         for key, states in TABS.items():
             count = sum(r.state in states for r in self.snapshot.rows)
+            active = key == self.tab
             self.tabs[key].configure(
-                text=f"{key}   {count}",
-                fg=MINT if key == self.tab else FAINT,
-                bg="#203b40" if key == self.tab else CARD,
+                text=f"{key}  {count:02d}" if active else key,
+                fg=BG if active else INK,
+                bg=LIME if active else BG,
             )
-        self.hint.configure(
-            text={
-                "设备电量": "按设备自动识别。插拔或唤醒后，按 F5 重新读取。",
-                "蓝牙记录": "Windows 保存的历史电量。记录可能来自已断开的设备，不计入实时读数。",
-                "未支持": "包含内置和有线 HID 设备。可用 --diagnose 生成不含名称的接口清单。",
+        visible = [r for r in self.snapshot.rows if r.state in TABS[self.tab]]
+        empty = (
+            "正在扫描…"
+            if self.busy
+            else {
+                "设备电量": "没有实时读数。唤醒设备后按 F5，或查看蓝牙记录。",
+                "蓝牙记录": "系统当前没有可用的蓝牙电量记录。",
+                "未支持": "没有其他 HID 设备。",
             }[self.tab]
         )
-        visible = [r for r in self.snapshot.rows if r.state in TABS[self.tab]]
-        if not visible:
-            label(
-                self.list,
-                "正在扫描…"
-                if self.busy
-                else {
-                    "设备电量": "没有可读取的设备。请检查接收器，或查看蓝牙记录。",
-                    "蓝牙记录": "系统当前没有可用的蓝牙电量记录。",
-                    "未支持": "没有其他 HID 设备。",
-                }[self.tab],
-                11,
-                FAINT,
-            ).pack(pady=42)
-        for row in visible:
-            card = tk.Frame(
-                self.list, bg=CARD, padx=pixels(self.root, 18), pady=pixels(self.root, 13)
-            )
-            card.pack(fill="x", pady=(0, pixels(self.root, 9)), padx=(0, 6))
-            color = (
-                BLUE
-                if row.state == "cached"
-                else FAINT
-                if row.level is None
-                else "#ffa573"
-                if row.level <= 20
-                else MINT
-            )
-            label(card, row.display, 23, color, True).pack(side="right", padx=(18, 0))
-            name = row.name.replace("\n", " ").replace("\r", " ")
-            label(
-                card,
-                name if len(name) <= 48 else name[:47] + "…",
-                12,
-                INK,
-                True,
-                wraplength=pixels(card, 485),
-                justify="left",
-            ).pack(fill="x")
-            details = "   ·   ".join(x for x in (row.source, row.model, row.status, row.note) if x)
-            label(card, details, 9, FAINT, wraplength=pixels(card, 495), justify="left").pack(
-                fill="x", pady=(3, 0)
-            )
-            if row.level is not None:
-                track = tk.Frame(card, bg="#304058", height=pixels(card, 5))
-                track.pack(fill="x", pady=(pixels(card, 10), 2))
-                if row.level:
-                    tk.Frame(track, bg=color).place(relheight=1, relwidth=row.level / 100)
+        self.canvas.show(visible, self.options.threshold, empty)
 
     def schedule(self):
         if self.timer:
@@ -330,7 +284,7 @@ class Dashboard:
             self.root.after(80, self.finish)
             return
         self.busy = False
-        self.refresh.configure(state="normal", text="立即刷新")
+        self.refresh.configure(state="normal", text="⟳   立即刷新    [ F5 ]")
         self.collect()
         n = sum(r.state == "live" for r in self.snapshot.rows)
         self.status.configure(
@@ -343,6 +297,8 @@ class Dashboard:
         self.schedule()
 
     def toggle(self):
+        if self.tray:
+            self.tray.threshold = self.options.threshold
         if self.resident.get():
             if not self.tray or not self.tray.update(self.snapshot.rows):
                 self.resident.set(False)

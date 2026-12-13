@@ -19,6 +19,59 @@ from perigauge.insights import Options
 
 
 class PanelTests(unittest.TestCase):
+    def test_live_count_changes_layout_without_moving_controls(self):
+        root = tk.Tk()
+        root.attributes("-alpha", 0)
+        with (
+            patch.object(gui.Options, "load", return_value=Options()),
+            patch.object(gui.tray, "Tray"),
+            patch.object(gui.Dashboard, "request"),
+        ):
+            app = gui.Dashboard(root)
+            try:
+                root.update_idletasks()
+                canvas = app.canvas
+                footer = app.refresh.winfo_rooty()
+                for count in (1, 2, 3, 4, 7, 1, 0):
+                    with self.subTest(count=count):
+                        rows = [Reading("Sample device", 28) for _ in range(count)]
+                        app.snapshot = Snapshot(rows + [Reading("Cache", 92, state="cached")])
+                        app.render()
+                        root.update_idletasks()
+                        self.assertEqual(len(canvas.find_withtag("percentage")), count)
+                        self.assertEqual(app.refresh.winfo_rooty(), footer)
+                        self.assertEqual(canvas.yview()[1] < 1, count > 4)
+                        if count == 1:
+                            x1, _, x2, _ = canvas.bbox("percentage")
+                            self.assertGreater(x2 - x1, canvas.winfo_width() * 0.5)
+                        if count > 4:
+                            canvas.yview_moveto(1)
+                            self.assertGreater(canvas.yview()[0], 0)
+                        else:
+                            self.assertEqual(canvas.yview()[0], 0)
+                for pct in (0, 9, 100):
+                    app.snapshot = Snapshot([Reading("Long name " * 25, pct)])
+                    app.render()
+                    root.update_idletasks()
+                    for tag in ("percentage", "name"):
+                        left, _, right, _ = canvas.bbox(tag)
+                        self.assertGreaterEqual(left, 0)
+                        self.assertLessEqual(right, canvas.winfo_width())
+            finally:
+                for token in root.tk.call("after", "info"):
+                    root.tk.call("after", "cancel", token)
+                app.quit()
+
+    def test_readout_status_respects_settings_and_unknown_levels(self):
+        from perigauge.readout import status
+
+        self.assertEqual(status(Reading("x", 28), 30)[0], "低电量")
+        self.assertEqual(status(Reading("x", 0), 0)[0], "已连接")
+        self.assertEqual(status(Reading("x", 12, True), 20)[0], "充电中")
+        self.assertEqual(status(Reading("x", 8, state="cached"), 20)[0], "蓝牙记录")
+        self.assertEqual(status(Reading("x", state="unavailable"), 20)[0], "暂无回复")
+        self.assertEqual(status(Reading("x", value="3.70 V"), 20)[0], "已连接")
+
     def test_first_window_is_dpi_aware(self):
         # Windows fixes DPI awareness when the first HWND is created.
         program = """

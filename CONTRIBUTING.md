@@ -35,3 +35,7 @@ python -m scripts.freeze
 ## 提交规范
 
 请注明修改原因、测试范围、协议资料来源与授权。只提交有权按 MIT 发布的内容。避免复制无明确许可证的源码、厂商固件和品牌图像。安全问题如涉及个人数据，请不要在公开 Issue 里粘贴敏感内容。
+
+## 视觉资源
+
+运行 `python -m scripts.icon` 可重新生成 `perigauge/perigauge.ico`。Windows 源码、wheel 和 EXE 都需要这个文件。修改界面后请在高 DPI 和小窗口下检查 0、1、2、3、4、5 台以上设备布局。公开截图请使用模拟数据。
