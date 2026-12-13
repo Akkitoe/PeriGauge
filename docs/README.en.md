@@ -1,6 +1,8 @@
-# PeriGauge v0.2.1 (pre-release)
+# PeriGauge v0.2.2 (pre-release)
 
-This release recognizes USB collections without interface numbers, filters interleaved input reports within one 900 ms timeout and re-arms high battery thresholds at full charge. A 10-minute refresh interval is also available.
+The app renders text and controls at native Windows DPI. History charts resize with the window and tray digits use the system icon size.
+
+PeriGauge recognizes USB collections without interface numbers, filters interleaved input reports within one 900 ms timeout and re-arms high battery thresholds at full charge. A 10-minute refresh interval is also available.
 
 Windows x64 peripheral battery monitor with a Chinese dashboard and a scriptable CLI. Run the unsigned portable EXE or use Python 3.11–3.14 with Tk and run `python -m perigauge`. No third-party Python package is needed at runtime from source.
 

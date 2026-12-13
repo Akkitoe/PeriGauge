@@ -8,7 +8,7 @@ from unittest.mock import patch
 if sys.platform != "win32":
     raise unittest.SkipTest("Windows bindings")
 
-from perigauge import adapters, library
+from perigauge import adapters, library, tray
 from perigauge import native as io
 from perigauge import protocols as p
 from perigauge.wizard import candidates
@@ -32,6 +32,35 @@ def endpoint():
 
 
 class WindowsTests(unittest.TestCase):
+    def test_tray_icon_fits_system_small_icon_slot(self):
+        # Inspect the actual Windows HICON, including a 125% taskbar slot.
+        import ctypes as c
+
+        class Info(c.Structure):
+            _fields_ = [
+                ("icon", c.c_int),
+                ("x", c.c_uint),
+                ("y", c.c_uint),
+                ("mask", c.c_void_p),
+                ("color", c.c_void_p),
+            ]
+
+        ui = c.windll.user32
+        gdi = c.windll.gdi32
+        with patch.object(tray.ui, "GetSystemMetrics", return_value=20):
+            handle = tray.icon(100, False)
+        info = Info()
+        try:
+            self.assertTrue(ui.GetIconInfo(c.c_void_p(handle), c.byref(info)))
+            bitmap = (c.c_int * 8)()
+            self.assertTrue(gdi.GetObjectW(c.c_void_p(info.color), c.sizeof(bitmap), bitmap))
+            self.assertEqual(bitmap[1:3], [20, 20])
+        finally:
+            for obj in (info.mask, info.color):
+                if obj:
+                    gdi.DeleteObject(c.c_void_p(obj))
+            tray.destroy_icon(handle)
+
     def test_usb_collection_without_interface_is_selectable(self):
         for suffix in ("", "&Col02", "&MI_00", "&mi_03&col0A"):
             with self.subTest(suffix=suffix):

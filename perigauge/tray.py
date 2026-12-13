@@ -96,14 +96,15 @@ def activate_existing():
 def icon(level, badge):
     # Seven-segment numerals on an opaque 32-bit tile. Alpha avoids dependence
     # on light/dark taskbar theme. Each icon can be destroyed after Shell copies it.
-    size = 32
+    size = ui.GetSystemMetrics(49) or 16  # SM_CXSMICON
     pixels = (U * (size * size))()
     ink = 0xFFFFAD68 if level is not None and level <= 20 else 0xFF80F2D0
     bg = 0xFF203649 if not badge else 0xFF423460
 
     def rect(x, y, w, h, color):
-        for j in range(y, y + h):
-            for i in range(x, x + w):
+        # Snap both edges directly to the taskbar grid instead of resampling an icon.
+        for j in range(round(y * size / 32), round((y + h) * size / 32)):
+            for i in range(round(x * size / 32), round((x + w) * size / 32)):
                 pixels[j * size + i] = color
 
     rect(1, 2, 30, 28, bg)
@@ -128,7 +129,8 @@ def icon(level, badge):
                 x, y, w, h = box
                 rect(left + x, y, w, h, ink)
         left += width + 2
-    return new_icon(None, size, size, 1, 32, bytes(128), pixels)
+    mask = bytes(((size + 31) // 32) * 4 * size)
+    return new_icon(None, size, size, 1, 32, mask, pixels)
 
 
 def shell_icon(window, slot, action, handle=None, tip=""):

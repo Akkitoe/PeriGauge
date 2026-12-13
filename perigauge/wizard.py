@@ -9,6 +9,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from . import adapters, library, native, protocols
 from .core import model_id
+from .display import pixels, size_window
 
 
 def candidates(ports):
@@ -38,8 +39,7 @@ class Wizard:
         self.app = app
         w = self.win = tk.Toplevel(app.root, bg=BG)
         w.title("PeriGauge · 社区协议库")
-        w.geometry("730x620")
-        w.minsize(700, 600)
+        size_window(w, 730, 620, 700, 600)
         wrap = tk.Frame(w, bg=BG)
         wrap.pack(fill="both", expand=True, padx=22, pady=16)
         label(wrap, "社区协议库", 16, MINT, True).pack(anchor="w")
@@ -89,7 +89,7 @@ class Wizard:
             FAINT,
         ).pack(anchor="w", pady=4)
         label(wrap, "3   对照厂商电量验证，再保存", 11, MINT, True).pack(anchor="w", pady=(10, 4))
-        self.note = label(wrap, "正在枚举接口…", 10, wraplength=675, justify="left")
+        self.note = label(wrap, "正在枚举接口…", 10, wraplength=pixels(w, 675), justify="left")
         self.note.pack(fill="x")
         foot = tk.Frame(wrap, bg=BG)
         foot.pack(fill="x", side="bottom")

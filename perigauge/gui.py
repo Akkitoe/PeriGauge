@@ -10,6 +10,7 @@ from tkinter import messagebox, ttk
 from . import tray
 from .adapters import discover
 from .core import Snapshot
+from .display import enable_dpi, pixels, size_window
 from .insights import Alerts, History, Options
 
 BG = "#101721"
@@ -50,8 +51,8 @@ def button(parent, text, command, active=False):
         text=text,
         command=command,
         bd=0,
-        padx=14,
-        pady=6,
+        padx=pixels(parent, 14),
+        pady=pixels(parent, 6),
         cursor="hand2",
         font=(FONT, 10, "bold"),
         fg=BG if active else INK,
@@ -88,13 +89,13 @@ class Dashboard:
         self.login = tk.BooleanVar(value=tray.startup_path().exists())
         root.title("PeriGauge · 外设电量")
         root.configure(bg=BG)
-        root.minsize(760, 510)
-        root.geometry("794x602")
+        size_window(root, 794, 602, 760, 510)
         root.protocol("WM_DELETE_WINDOW", self.dismiss)
         if hidden:
             root.withdraw()
         header = tk.Frame(root, bg=BG)
-        header.pack(fill="x", padx=24, pady=(20, 14))
+        margin = pixels(root, 24)
+        header.pack(fill="x", padx=margin, pady=(pixels(root, 20), pixels(root, 14)))
         label(header, "PeriGauge", 20, MINT, True).pack(side="left")
         label(header, "仅标准协议" if standard_only else "外设电量", 11, FAINT).pack(
             side="left", padx=12
@@ -109,7 +110,7 @@ class Dashboard:
         self.interval.bind("<<ComboboxSelected>>", lambda _: self.interval_changed())
         self.tabs = {}
         bar = tk.Frame(root, bg=BG)
-        bar.pack(fill="x", padx=24)
+        bar.pack(fill="x", padx=margin)
         for title in TABS:
             b = button(bar, title, lambda t=title: self.select(t))
             b.pack(side="left", padx=(0, 6))
@@ -117,10 +118,10 @@ class Dashboard:
         button(bar, "续航与提醒", self.show_insights).pack(side="right")
         button(bar, "协议库与向导", self.show_wizard).pack(side="right", padx=7)
         self.hint = label(root, "", 9, FAINT)
-        self.hint.pack(fill="x", padx=24, pady=10)
+        self.hint.pack(fill="x", padx=margin, pady=pixels(root, 10))
 
         footer = tk.Frame(root, bg=BG)
-        footer.pack(fill="x", side="bottom", padx=24, pady=(10, 18))
+        footer.pack(fill="x", side="bottom", padx=margin, pady=(10, pixels(root, 18)))
         self.status = label(footer, "正在查找设备…", 9, FAINT)
         self.status.pack(fill="x", pady=(0, 10))
         for name, var, cmd in (
@@ -144,7 +145,7 @@ class Dashboard:
         button(footer, "创建桌面快捷方式", self.desktop).pack(side="right", padx=8)
 
         body = tk.Frame(root, bg=BG)
-        body.pack(fill="both", expand=True, padx=(24, 12))
+        body.pack(fill="both", expand=True, padx=(margin, margin // 2))
         self.canvas = tk.Canvas(body, bg=BG, highlightthickness=0)
         scrollbar = ttk.Scrollbar(body, orient="vertical", command=self.canvas.yview)
         scrollbar.pack(side="right", fill="y")
@@ -263,8 +264,10 @@ class Dashboard:
                 FAINT,
             ).pack(pady=42)
         for row in visible:
-            card = tk.Frame(self.list, bg=CARD, padx=18, pady=13)
-            card.pack(fill="x", pady=(0, 9), padx=(0, 6))
+            card = tk.Frame(
+                self.list, bg=CARD, padx=pixels(self.root, 18), pady=pixels(self.root, 13)
+            )
+            card.pack(fill="x", pady=(0, pixels(self.root, 9)), padx=(0, 6))
             color = (
                 BLUE
                 if row.state == "cached"
@@ -282,16 +285,16 @@ class Dashboard:
                 12,
                 INK,
                 True,
-                wraplength=485,
+                wraplength=pixels(card, 485),
                 justify="left",
             ).pack(fill="x")
             details = "   ·   ".join(x for x in (row.source, row.model, row.status, row.note) if x)
-            label(card, details, 9, FAINT, wraplength=495, justify="left").pack(
+            label(card, details, 9, FAINT, wraplength=pixels(card, 495), justify="left").pack(
                 fill="x", pady=(3, 0)
             )
             if row.level is not None:
-                track = tk.Frame(card, bg="#304058", height=5)
-                track.pack(fill="x", pady=(10, 2))
+                track = tk.Frame(card, bg="#304058", height=pixels(card, 5))
+                track.pack(fill="x", pady=(pixels(card, 10), 2))
                 if row.level:
                     tk.Frame(track, bg=color).place(relheight=1, relwidth=row.level / 100)
 
@@ -397,6 +400,7 @@ class Dashboard:
 
 
 def run(hidden=False, standard_only=False):
+    enable_dpi()
     if tray.activate_existing():
         return 0
     root = tk.Tk()

@@ -7,6 +7,7 @@ import time
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from .display import pixels, size_window
 from .gui import BG, CARD, FAINT, MINT, button, label
 from .insights import History, estimate
 from .local_api import Loopback
@@ -18,7 +19,7 @@ def popup(app, rows):
     w.attributes("-topmost", True)
     label(w, "电量偏低", 11, "#ffa573", True).pack(anchor="w", padx=16, pady=(12, 4))
     for row in rows:
-        label(w, f"{row.name}   {row.display}", 10, wraplength=340).pack(
+        label(w, f"{row.name}   {row.display}", 10, wraplength=pixels(w, 340)).pack(
             anchor="w", padx=16, pady=(0, 6)
         )
     button(w, "知道了", w.destroy).pack(side="right", padx=14, pady=(3, 12))
@@ -34,7 +35,7 @@ class Insights:
         self.app = app
         w = self.win = tk.Toplevel(app.root, bg=BG)
         w.title("PeriGauge · 续航与提醒")
-        w.geometry("730x600")
+        size_window(w, 730, 600, 700, 580)
         wrap = tk.Frame(w, bg=BG)
         wrap.pack(fill="both", expand=True, padx=22, pady=18)
         label(wrap, "电量历史", 16, MINT, True).pack(anchor="w")
@@ -50,9 +51,11 @@ class Insights:
         for field in (self.device, self.period):
             field.bind("<<ComboboxSelected>>", lambda _: self.chart())
         button(bar, "清空历史", self.clear).pack(side="right")
-        self.graph = tk.Canvas(wrap, height=184, width=680, bg=CARD, highlightthickness=0)
-        self.graph.pack(fill="x")
-        self.note = label(wrap, "", 10, FAINT, wraplength=670, justify="left")
+        self.graph = tk.Canvas(
+            wrap, height=pixels(w, 184), width=pixels(w, 680), bg=CARD, highlightthickness=0
+        )
+        self.graph.bind("<Configure>", self.resize_graph)
+        self.note = label(wrap, "", 10, FAINT, wraplength=pixels(w, 670), justify="left")
         self.note.pack(fill="x", pady=10)
         self.save_history = tk.BooleanVar(value=app.options.history)
         tk.Checkbutton(
@@ -81,8 +84,9 @@ class Insights:
         self.toggle.pack(side="right")
         self.copy = button(bar, "复制 PowerShell 命令", self.copy_command)
         self.copy.pack(side="right", padx=8)
-        self.endpoint = label(wrap, "", 9, FAINT, wraplength=670, justify="left")
+        self.endpoint = label(wrap, "", 9, FAINT, wraplength=pixels(w, 670), justify="left")
         self.endpoint.pack(fill="x", pady=4)
+        self.graph.pack(before=self.note, fill="both", expand=True)
         self.sync()
         self.chart()
 
@@ -158,6 +162,14 @@ class Insights:
             except (OSError, sqlite3.Error):
                 self.note["text"] = "无法清空历史。"
 
+    def resize_graph(self, event=None):
+        # Scale only the coordinates. Tk already renders text at the display DPI.
+        width, height = self.graph.winfo_width(), self.graph.winfo_height()
+        if min(width, height) > 1:
+            old_w, old_h = self.graph_size
+            self.graph.scale("all", 0, 0, width / old_w, height / old_h)
+            self.graph_size = width, height
+
     def chart(self):
         rows = [r for r in self.app.snapshot.rows if r.state == "live" and r.level is not None]
         old = self.device.get()
@@ -168,6 +180,7 @@ class Insights:
             self.device.set("")
         canvas = self.graph
         canvas.delete("all")
+        self.graph_size = 680, 184
         history = self.app.history
         if not self.app.options.history or not rows or history is None:
             canvas.create_text(
@@ -176,6 +189,7 @@ class Insights:
             self.note["text"] = (
                 "设备名称和蓝牙记录不会写入历史。关闭记录可暂停采样，清空可删除已有数据。"
             )
+            self.resize_graph()
             return
         row = rows[self.device.current()]
         hours = (24, 168, 720)[self.period.current()]
@@ -192,15 +206,17 @@ class Insights:
         canvas.create_text(50, 169, text=self.period.get() + "前", anchor="w", fill=FAINT)
         canvas.create_text(658, 169, text="现在", anchor="e", fill=FAINT)
         last = None
+        stroke = pixels(canvas, 2)
         for stamp, pct, power in samples:
             x = 658 - (now - stamp) * 608 / (3600 * hours)
             y = 150 - pct * 1.3
             color = "#8cb6ff" if power else MINT
             if last and stamp - last[0] <= 2400:
-                canvas.create_line(last[1], last[2], x, y, width=2, fill=color)
+                canvas.create_line(last[1], last[2], x, y, width=stroke, fill=color)
             else:
                 canvas.create_oval(x - 2, y - 2, x + 2, y + 2, fill=color, outline="")
             last = stamp, x, y
+        self.resize_graph()
         hours_left = (
             estimate(samples)
             if samples and now - samples[-1][0] <= 2400 and not row.charging

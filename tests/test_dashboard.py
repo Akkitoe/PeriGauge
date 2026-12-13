@@ -1,5 +1,6 @@
 """Tk integration with simulated ports, dedicated settings folder and no OS shortcuts."""
 
+import subprocess
 import sys
 import tempfile
 import time
@@ -18,6 +19,57 @@ from perigauge.insights import Options
 
 
 class PanelTests(unittest.TestCase):
+    def test_first_window_is_dpi_aware(self):
+        # Windows fixes DPI awareness when the first HWND is created.
+        program = """
+from unittest.mock import patch
+from ctypes import windll
+from perigauge import gui
+
+def inspect(root, *_):
+    root.withdraw()
+    print(windll.user32.IsProcessDPIAware())
+    root.after_idle(root.destroy)
+
+with patch.object(gui, 'Dashboard', inspect), patch.object(gui.tray, 'activate_existing', return_value=False):
+    gui.run()
+"""
+        output = subprocess.check_output([sys.executable, "-c", program], timeout=12)
+        self.assertEqual(output.strip(), b"1")
+
+    def test_larger_fonts_get_room_and_chart_stays_centered(self):
+        root = tk.Tk()
+        root.withdraw()
+        previous = root.tk.call("tk", "scaling")
+        root.tk.call("tk", "scaling", 2.0)  # 144 DPI
+        with (
+            patch.object(gui.Options, "load", return_value=Options()),
+            patch.object(gui.tray, "Tray"),
+            patch.object(gui.Dashboard, "request"),
+            patch("perigauge.native.ports", return_value=[]),
+            patch.object(library, "installed", return_value=[]),
+        ):
+            app = gui.Dashboard(root)
+            try:
+                app.show_insights()
+                app.show_wizard()
+                root.update_idletasks()
+                self.assertGreaterEqual(root.minsize()[0], min(1050, root.winfo_screenwidth() - 80))
+                for win in (app.wizard.win, app.insights.win):
+                    self.assertGreaterEqual(
+                        win.winfo_width(), min(1000, root.winfo_screenwidth() - 80)
+                    )
+                graph = app.insights.graph
+                x, y = graph.coords(graph.find_all()[0])
+                self.assertAlmostEqual(x, graph.winfo_width() / 2, delta=2)
+                self.assertAlmostEqual(y, graph.winfo_height() / 2, delta=2)
+            finally:
+                # Tk 8.6 shares queued callbacks with the next root on this thread.
+                for token in root.tk.call("after", "info"):
+                    root.tk.call("after", "cancel", token)
+                root.tk.call("tk", "scaling", previous)
+                app.quit()
+
     def pump(self, condition):
         limit = time.monotonic() + 5
         while condition() and time.monotonic() < limit:

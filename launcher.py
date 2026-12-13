@@ -13,6 +13,10 @@ def launch():
         import tkinter as tk
         from tkinter.scrolledtext import ScrolledText
 
+        from perigauge.display import enable_dpi
+
+        enable_dpi()
+
         page = tk.Tk()
         page.title("PeriGauge · Licenses")
         box = ScrolledText(page, wrap="word", width=98, height=36)
