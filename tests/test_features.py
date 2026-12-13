@@ -110,6 +110,26 @@ class StorageTests(unittest.TestCase):
         self.assertFalse(alerts.check([low], 0))
         self.assertEqual(alerts.check([low], 21), [low])
 
+    def test_high_threshold_rearms_at_full_without_charging_flag(self):
+        for threshold in (97, 98, 99):
+            with self.subTest(threshold=threshold):
+                alerts = Alerts()
+                low = Reading("example", threshold, key="device")
+                events = [
+                    bool(alerts.check([replace(low, level=n)], threshold))
+                    for n in (95, 99, 95, 100, 95)
+                ]
+                self.assertEqual(events, [True, False, False, False, True])
+
+    def test_legacy_ten_minute_interval_survives_reload(self):
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch("perigauge.insights.home", return_value=Path(folder)),
+        ):
+            opts = Options(20, False, 600)
+            opts.persist()
+            self.assertEqual(Options.load(), opts)
+
     def test_options(self):
         with (
             tempfile.TemporaryDirectory() as folder,

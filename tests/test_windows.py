@@ -32,6 +32,47 @@ def endpoint():
 
 
 class WindowsTests(unittest.TestCase):
+    def test_usb_collection_without_interface_is_selectable(self):
+        for suffix in ("", "&Col02", "&MI_00", "&mi_03&col0A"):
+            with self.subTest(suffix=suffix):
+                path = rf"\\?\HID#VID_FFFF&PID_EEEE{suffix}#sample"
+                self.assertEqual(len(candidates([replace(endpoint(), path=path)])), 1)
+
+    def test_usb_rejects_invalid_interface_or_wrong_product(self):
+        for part in ("pid_eeee&mi_bad", "pid_eeee&col02&other", "pid_eeef&col02", "pid_eeee0"):
+            with self.subTest(part=part):
+                self.assertFalse(replace(endpoint(), path=f"hid#vid_ffff&{part}#id").usb)
+
+    def test_input_skips_unrelated_and_invalid_reports_until_valid_zero(self):
+        d = replace(endpoint(), input_len=3, reports=({1, 7}, set(), set()))
+        profile = library.Profile("Example", "FFFF:EEEE", "FF21:0001", "input", 3, 7, 2, 100, "A5")
+        packets = [b"\x01\xa5\x50", b"\x07\x00\x50", b"\x07\xa5\xff", b"\x07\xa5\x00"]
+        with patch.object(io, "Stream") as stream:
+            stream.return_value.__enter__.return_value.read.side_effect = packets
+            self.assertEqual([r.level for r in adapters.probe(profile, [d])], [0])
+
+    def test_input_uses_one_deadline_even_on_busy_stream(self):
+        d = replace(endpoint(), input_len=3, reports=({1, 7}, set(), set()))
+        profile = library.Profile("Example", "FFFF:EEEE", "FF21:0001", "input", 3, 7, 2)
+        now = 0.0
+
+        def read(ms):
+            nonlocal now
+            now += min(ms, 400) / 1000
+            return b"\x01\x00\x01" if now < 1 else b"\x07\x00\x42"
+
+        with patch.object(io, "Stream") as stream, patch("time.monotonic", lambda: now):
+            stream.return_value.__enter__.return_value.read.side_effect = read
+            self.assertEqual(adapters.probe(profile, [d]), [])
+            self.assertAlmostEqual(now, 0.9, delta=0.002)
+
+    def test_empty_input_ends_scan(self):
+        d = replace(endpoint(), input_len=3, reports=({7}, set(), set()))
+        profile = library.Profile("Example", "FFFF:EEEE", "FF21:0001", "input", 3, 7, 2)
+        with patch.object(io, "Stream") as stream:
+            stream.return_value.__enter__.return_value.read.side_effect = [b"", b"\x07\x01\x42"]
+            self.assertEqual(adapters.probe(profile, [d]), [])
+
     def test_standard(self):
         f = io.Field(6, 32, 0, 2, 8, -100, 100)
         self.assertEqual(f.scale(206), 25)

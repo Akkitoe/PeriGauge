@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ctypes as c
 import hashlib
+import re
 import struct
 import uuid
 from contextlib import contextmanager
@@ -157,7 +158,11 @@ class Port:
     @property
     def usb(self):
         part = self.path.lower().partition("#")[2].partition("#")[0]
-        return part.partition("&mi_")[0] == f"vid_{self.vid:04x}&pid_{self.pid:04x}"
+        # A collection can belong directly to a device or to a composite interface.
+        identity = f"vid_{self.vid:04x}&pid_{self.pid:04x}"
+        return (
+            re.fullmatch(identity + r"(?:&mi_[0-9a-f]{2})?(?:&col[0-9a-f]{2})?", part) is not None
+        )
 
 
 def handle(path, access=0):

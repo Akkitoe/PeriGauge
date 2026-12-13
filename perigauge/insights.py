@@ -27,7 +27,7 @@ class Options:
                 and 0 <= x.threshold <= 99
                 and type(x.history) is bool
                 and type(x.interval) is int
-                and x.interval in (0, 30, 60, 120, 300, 900, 1800)
+                and x.interval in (0, 30, 60, 120, 300, 600, 900, 1800)
             ):
                 return x
         except (OSError, TypeError, ValueError):
@@ -47,7 +47,7 @@ class Alerts:
         for r in rows:
             if r.state != "live" or r.level is None:
                 continue
-            if r.charging or r.level >= threshold + 3:
+            if r.charging or r.level >= min(100, threshold + 3):
                 self.sent.discard(r.key)
             elif r.level <= threshold and r.key not in self.sent:
                 self.sent.add(r.key)

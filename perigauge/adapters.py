@@ -1,5 +1,7 @@
 """Active protocol selection and read-only profile matching."""
 
+import time
+
 from . import library, native, protocols
 from .core import Adapter, Reading, device_name, model_id, scan
 
@@ -15,11 +17,21 @@ def probe(profile, group):
     with native.exclusive(port):
         if profile.kind == "feature":
             with native.descriptor(port.path) as (h, _):
-                data = native.fetch(h, 2, profile.report, profile.length)
+                level = profile.decode(native.fetch(h, 2, profile.report, profile.length))
         else:
             with native.Stream(port) as reader:
-                data = reader.read(900)
-    level = profile.decode(data)
+                # Interleaved reports share one timeout, even on a busy device.
+                deadline = time.monotonic() + 0.9
+                while True:
+                    remaining = round((deadline - time.monotonic()) * 1000)
+                    if remaining <= 0:
+                        return []
+                    data = reader.read(remaining)
+                    if not data:
+                        return []
+                    level = profile.decode(data)
+                    if level is not None:
+                        break
     if level is None:
         return []
     return [Reading(profile.name, level, note="自定义配置 · 请对照厂商读数")]
