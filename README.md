@@ -4,6 +4,8 @@
 
 **Windows 无线外设电量面板**　·　[v0.4.0 预发布版](docs/releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](LICENSE)
 
+**[下载 Windows x64 预发布版](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
+
 鼠标还有多少电，耳机是否在充电？PeriGauge 把支持的 2.4 GHz 接收器和标准 HID 设备放在同一块面板上。运行时可以把百分比留在系统托盘，电量低时收到提醒。Windows 保存的蓝牙读数单独列出，方便核对上次记录时间。
 
 <p align="center"><img src="docs/dashboard.png" alt="两台设备的简体中文面板，底部可切换语言和刷新间隔" width="515"></p>
@@ -85,4 +87,4 @@ Get-FileHash .\PeriGauge-0.4.0-win64.exe -Algorithm SHA256
 
 PeriGauge 是独立项目，与所列品牌无官方隶属关系。
 
-[Code signing policy](CODE_SIGNING.md) · v0.4.0 未签名，签名计划仅适用于未来版本。
+[Code signing policy](CODE_SIGNING.md) · v0.4.0 未签名，请核对下载来源和 SHA-256。

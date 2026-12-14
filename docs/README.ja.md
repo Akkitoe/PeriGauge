@@ -4,6 +4,8 @@
 
 **ワイヤレス周辺機器のバッテリー残量を一覧表示**　·　[v0.4.0 プレビュー版](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
 
+**[Windows x64 プレビュー版をダウンロード](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
+
 マウスの残量とヘッドセットの充電状態を、ひとつの画面で確認できます。PeriGauge は対応する 2.4 GHz レシーバーと標準 HID のバッテリー情報を読み取ります。タスクトレイで残量を確認したり、残量低下の通知を受け取ったりできます。Windows が保存した Bluetooth の残量は、記録時刻とともに別のタブに表示します。
 
 <p align="center"><img src="images/ja/dashboard.png" alt="日本語版のメイン画面。下部の更新間隔の左側で言語を切り替えられます" width="515"></p>
@@ -85,4 +87,4 @@ Get-FileHash .\PeriGauge-0.4.0-win64.exe -Algorithm SHA256
 
 PeriGauge は独立したプロジェクトです。記載の各メーカーとの提携関係はありません。
 
-[Code signing policy](../CODE_SIGNING.md) · v0.4.0 は未署名です。今後のリリースで署名を予定しています。
+[Code signing policy](../CODE_SIGNING.md) · v0.4.0 は未署名です。配布元と SHA-256 を確認してください。

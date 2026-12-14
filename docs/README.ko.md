@@ -4,6 +4,8 @@
 
 **Windows용 무선 주변기기 배터리 모니터**　·　[v0.4.0 미리 보기](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
 
+**[Windows x64 미리 보기 버전 다운로드](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
+
 마우스 배터리가 얼마나 남았는지, 헤드셋이 충전 중인지 한 화면에서 확인하세요. PeriGauge는 지원되는 2.4 GHz 수신기와 표준 HID 기기의 배터리 정보를 읽습니다. 시스템 트레이에서 잔량을 확인하고 배터리가 부족할 때 알림을 받을 수 있습니다. Windows에 저장된 블루투스 잔량은 기록 시각과 함께 별도 탭에 표시됩니다.
 
 <p align="center"><img src="images/ko/dashboard.png" alt="기기 두 대가 연결된 한국어 화면. 하단 새로 고침 간격 왼쪽에서 언어를 바꿀 수 있습니다" width="515"></p>
@@ -85,4 +87,4 @@ Get-FileHash .\PeriGauge-0.4.0-win64.exe -Algorithm SHA256
 
 PeriGauge는 독립 프로젝트이며 기재된 브랜드와 제휴 관계가 없습니다.
 
-[Code signing policy](../CODE_SIGNING.md) · v0.4.0은 서명되지 않았습니다. 이후 버전부터 서명을 도입할 예정입니다.
+[Code signing policy](../CODE_SIGNING.md) · v0.4.0은 서명되지 않았습니다. 배포 출처와 SHA-256을 확인하세요.

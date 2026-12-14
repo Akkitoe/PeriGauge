@@ -4,6 +4,8 @@
 
 **A battery dashboard for wireless peripherals**　·　[v0.4.0 preview](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
 
+**[Download the Windows x64 preview](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
+
 Check your mouse battery and headset charge from one window. PeriGauge reads supported 2.4 GHz receivers and standard HID battery fields, keeps percentages in the system tray and can alert you before a battery runs out. A separate Bluetooth tab shows when Windows last recorded a reading.
 
 <p align="center"><img src="images/en/dashboard.png" alt="English dashboard showing two devices and the language selector beside the refresh interval" width="515"></p>
@@ -85,4 +87,4 @@ For source builds, use 64-bit Python 3.11–3.14 with Tk. Extract `PeriGauge-0.4
 
 PeriGauge is an independent project unaffiliated with the listed brands.
 
-[Code signing policy](../CODE_SIGNING.md) · v0.4.0 is unsigned. Signing is planned for future releases.
+[Code signing policy](../CODE_SIGNING.md) · v0.4.0 is unsigned. Check the download source and SHA-256.
