@@ -20,6 +20,12 @@ from perigauge.insights import Options
 
 
 class PanelTests(unittest.TestCase):
+    def tearDown(self):
+        # Finalize Tk variables here, before the next test starts a worker thread.
+        import gc
+
+        gc.collect()
+
     def test_header_has_partial_coverage_on_both_diagonals(self):
         from perigauge.design import masthead
 

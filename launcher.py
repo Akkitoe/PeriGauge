@@ -5,6 +5,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 from perigauge.__main__ import main
+from perigauge.i18n import tr
 
 
 def launch():
@@ -13,15 +14,17 @@ def launch():
         import tkinter as tk
         from tkinter.scrolledtext import ScrolledText
 
+        from perigauge.__main__ import select_language
         from perigauge.design import BG, INK, LIME, MONO, section, setup
         from perigauge.display import enable_dpi
 
+        select_language(sys.argv[1:])
         enable_dpi()
 
         page = tk.Tk()
         setup(page)
-        section(page, "LICENSES", "开源许可")
-        page.title("PeriGauge · Licenses")
+        section(page, "LICENSES", tr("开源许可"))
+        page.title("PeriGauge · " + tr("开源许可"))
         box = ScrolledText(
             page,
             wrap="word",

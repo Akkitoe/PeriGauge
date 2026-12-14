@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .i18n import present, tr
 from .native import P, U, W, bind
 
 shell = c.WinDLL("shell32")
@@ -184,7 +185,7 @@ class Tray:
     def update(self, rows):
         self.rows = rows
         current = set()
-        live = [r for r in rows if r.state in ("live", "unavailable")]
+        live = [present(r) for r in rows if r.state in ("live", "unavailable")]
         for slot, item in enumerate(live or [None], 1):
             handle = icon(
                 item.level if item else None,
@@ -195,9 +196,9 @@ class Tray:
                 continue
             try:
                 tip = (
-                    f"{item.name} · {item.display} {item.status}"
+                    f"{item.name} · {item.display} {tr(item.status)}"
                     if item
-                    else "PeriGauge · 右键打开"
+                    else "PeriGauge · " + tr("右键打开")
                 )
                 if (
                     slot in self.icons and shell_icon(self.window, slot, 1, handle, tip)

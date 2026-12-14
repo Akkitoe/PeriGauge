@@ -6,6 +6,7 @@ import time
 from dataclasses import asdict, dataclass
 from statistics import median
 
+from .i18n import LANGUAGES
 from .library import home, write_json
 
 
@@ -14,6 +15,7 @@ class Options:
     threshold: int = 20
     history: bool = False
     interval: int = 60
+    language: str = "auto"
 
     def persist(self):
         write_json(home() / "settings.json", asdict(self))
@@ -29,6 +31,8 @@ class Options:
                 and type(x.interval) is int
                 and x.interval in (0, 30, 60, 120, 300, 600, 900, 1800)
             ):
+                if not isinstance(x.language, str) or x.language not in LANGUAGES:
+                    x.language = "auto"
                 return x
         except (OSError, TypeError, ValueError):
             pass

@@ -6,9 +6,12 @@ from tkinter import font
 
 from .design import BG, CJK_DISPLAY, DISPLAY, FAINT, FONT, INK, LIME, MONO, NUMBER, RED, RULE
 from .display import pixels
+from .i18n import present, tr
 
 # Keep full-width punctuation with its CJK neighbours.
-CJK = re.compile(r"([\u2e80-\u9fff\uf900-\ufaff\uff01-\uff60\U00020000-\U000323af]+)")
+CJK = re.compile(
+    r"([\u1100-\u11ff\uac00-\ud7af\u2e80-\u9fff\uf900-\ufaff\uff01-\uff60\U00020000-\U000323af]+)"
+)
 
 
 def status(row, threshold):
@@ -27,12 +30,12 @@ def description(row):
     # Keep the full original model available through the details line.
     name = row.name.replace("\n", " ").replace("\r", " ").strip()
     parts = [row.source, row.model]
-    if row.model in ("1532:009C", "35BB:A00B") and row.source == "USB 协议":
+    if row.model in ("1532:009C", "35BB:A00B") and row.source == tr("USB 协议"):
         name = name.removesuffix(" · 2.4G").removesuffix(" HyperSpeed")
         parts[0] = "2.4 GHz"
     if row.note:
         parts.append(row.note)
-    return name.upper(), "   /   ".join(part for part in parts if part)
+    return name.upper(), "  /  ".join(part for part in parts if part)
 
 
 class Readout(tk.Canvas):
@@ -55,14 +58,14 @@ class Readout(tk.Canvas):
             row = self.rows[i]
             self.on_detail(
                 "   ·   ".join(
-                    p for p in (row.name, row.source, row.model, row.status, row.note) if p
+                    p for p in (row.name, row.source, row.model, tr(row.status), row.note) if p
                 )
             )
 
     def show(self, rows, threshold, empty):
         if len(rows) != len(self.rows):
             self.yview_moveto(0)
-        self.rows, self.threshold, self.empty = rows, threshold, empty
+        self.rows, self.threshold, self.empty = [present(row) for row in rows], threshold, empty
         self.on_detail("")
         self.redraw()
 
@@ -85,7 +88,7 @@ class Readout(tk.Canvas):
             return
         f = self.face(family, size, bold)
         if limit and f.measure(text) > limit:
-            size = max(size * 0.71, size * limit / f.measure(text))
+            size = max(size * 0.71, size * limit / f.measure(text) * 0.95)
             f = self.face(family, size, bold)
             if f.measure(text) > limit:
                 text = text[: max(1, int(len(text) * limit / f.measure(text)))]
@@ -110,7 +113,7 @@ class Readout(tk.Canvas):
 
         runs, width = layout(text, size)
         if limit and width > limit:
-            size = max(size * 0.71, size * limit / width)
+            size = max(size * 0.71, size * limit / width * 0.95)
             runs, width = layout(text, size)
             if width > limit:
                 lo, hi = 0, len(text)
@@ -229,7 +232,7 @@ class Readout(tk.Canvas):
                 fill=color,
                 outline="",
             )
-        self.line_text(x + size * 1.25, status_y, state, FONT, size * 0.87, INK, bold=True)
+        self.line_text(x + size * 1.25, status_y, tr(state), FONT, size * 0.87, INK, bold=True)
         if hero:
             name_y, note_y = top + h * 0.18, top + h * 0.272
             name_size = min(h * 0.109, scale * 52)

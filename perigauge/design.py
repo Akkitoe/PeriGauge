@@ -5,6 +5,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import font, ttk
 
+from . import i18n
 from .artwork import paint
 from .display import pixels
 
@@ -23,6 +24,13 @@ NUMBER = "Arial Black"
 ICON = Path(__file__).with_name("perigauge.ico")
 
 
+_ui_family = FONT
+
+
+def ui_font():
+    return _ui_family
+
+
 def window_style(win):
     win.configure(bg=BG)
     win.iconbitmap(str(ICON))
@@ -39,15 +47,26 @@ def window_style(win):
     win.bind("<Map>", caption, add="+")
 
 
-def setup(root):
-    window_style(root)
+def setup(root, *, restyle=False):
+    global _ui_family
+    if not restyle:
+        window_style(root)
+    available = set(font.families(root))
+    preferred = {
+        "zh": (FONT, "Microsoft YaHei", "Noto Sans SC"),
+        "en": ("Segoe UI",),
+        "ja": ("Yu Gothic UI", "Meiryo UI", "Noto Sans JP"),
+        "ko": ("Malgun Gothic", "Noto Sans KR"),
+    }[i18n.current]
+    _ui_family = next((f for f in preferred if f in available), "Segoe UI")
+
     style = ttk.Style(root)
     style.theme_use("clam")
     root.option_add("*TCombobox*Listbox.background", CARD)
     root.option_add("*TCombobox*Listbox.foreground", INK)
     root.option_add("*TCombobox*Listbox.selectBackground", LIME)
     root.option_add("*TCombobox*Listbox.selectForeground", BG)
-    root.option_add("*TCombobox*Listbox.font", (FONT, 10))
+    root.option_add("*TCombobox*Listbox.font", (ui_font(), 10))
     for kind in ("TEntry", "TCombobox", "TSpinbox", "Refresh.TCombobox"):
         primary = kind == "Refresh.TCombobox"
         face, text = (LIME, BG) if primary else (CARD, INK)
@@ -86,18 +105,18 @@ def setup(root):
     )
     style.map("Vertical.TScrollbar", background=[("active", LIME)])
     # Keep names legible on Windows editions with a reduced set of Latin fonts.
-    available = set(font.families(root))
-    return {
-        face: face if face in available else FONT
-        for face in (DISPLAY, MONO, NUMBER, FONT, CJK_DISPLAY)
-    }
+    title = {"ja": "Noto Sans JP Black", "ko": "Noto Sans KR Black"}.get(i18n.current, CJK_DISPLAY)
+    faces = {face: face if face in available else ui_font() for face in (DISPLAY, MONO, NUMBER)}
+    faces[FONT] = ui_font()
+    faces[CJK_DISPLAY] = title if title in available else ui_font()
+    return faces
 
 
 def label(parent, text, size=10, color=INK, bold=False, **opts):
     return tk.Label(
         parent,
         text=text,
-        font=(FONT, size, "bold" if bold else "normal"),
+        font=(ui_font(), size, "bold" if bold else "normal"),
         fg=color,
         bg=parent["bg"],
         anchor="w",
@@ -115,7 +134,7 @@ def button(parent, text, command, active=False):
         padx=pixels(parent, 12),
         pady=pixels(parent, 5),
         cursor="hand2",
-        font=(FONT, 10, "bold"),
+        font=(ui_font(), 10, "bold"),
         fg=BG if active else INK,
         bg=LIME if active else CARD,
         activebackground=INK,
@@ -131,7 +150,7 @@ def check(parent, text, variable, command=None):
         text=text,
         variable=variable,
         command=command,
-        font=(FONT, 10, "bold"),
+        font=(ui_font(), 10, "bold"),
         indicatoron=False,
         borderwidth=0,
         selectcolor=parent["bg"],
