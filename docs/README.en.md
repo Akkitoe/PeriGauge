@@ -1,24 +1,30 @@
-# PeriGauge
+# PeriGauge · Wireless battery monitor for Windows
+
+[简体中文](../README.md)　·　[日本語](README.ja.md)　·　**English**　·　[한국어](README.ko.md)
 
 [![Windows checks](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml)
 [![Latest version including prereleases](https://img.shields.io/github/v/release/Akkitoe/PeriGauge?include_prereleases&color=cfff00&label=version)](https://github.com/Akkitoe/PeriGauge/releases)
 [![Total asset downloads](https://img.shields.io/github/downloads/Akkitoe/PeriGauge/total?color=cfff00&label=downloads)](https://github.com/Akkitoe/PeriGauge/releases)
 
-[简体中文](../README.md)　·　[日本語](README.ja.md)　·　**English**　·　[한국어](README.ko.md)
+Check your wireless mouse, keyboard and headset batteries in one window. PeriGauge reads supported **2.4 GHz receivers** and **standard HID battery fields**, shows percentages in the system tray and warns you when a battery runs low. Saved Bluetooth readings appear separately with a timestamp.
 
-**A battery dashboard for wireless peripherals**　·　[v0.4.0 preview](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
+**[↓ Download portable EXE for Windows x64](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-win64.exe)**　·　[v0.4.0 preview](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)　·　[SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
 
-**[Download the Windows x64 preview](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt) · [Verify build provenance](../CODE_SIGNING.md#build-provenance)
+Windows 10 / 11 x64　·　[MIT](../LICENSE)　·　unsigned　·　[Verify downloads](../CODE_SIGNING.md)
 
-Check your mouse battery and headset charge from one window. PeriGauge reads supported 2.4 GHz receivers and standard HID battery fields, keeps percentages in the system tray and can alert you before a battery runs out. A separate Bluetooth tab shows when Windows last recorded a reading.
+<p align="center">
+  <a href="images/en/dashboard.png"><img src="images/en/demo.gif" width="480" alt="Refresh from two devices to four, then open the battery history chart"></a>
+</p>
 
-<p align="center"><img src="images/en/dashboard.png" alt="English dashboard showing two devices and the language selector beside the refresh interval" width="515"></p>
+The demo uses sample data. The keyboard and gamepad illustrate the layout. [View still image](images/en/dashboard.png)
 
-> These screenshots show the Windows app with sample readings and a simulated charge cycle. The keyboard and gamepad illustrate the layout. See [device coverage](compatibility.md) for the catalog and verification status.
+**[Check device support](compatibility.md)**　·　[Report a device or reading](https://github.com/Akkitoe/PeriGauge/issues/new?template=device.yml)
+
+Hardware tests confirmed readings on the Razer DeathAdder V2 X HyperSpeed and wireless HECATE G5 Max. The 136 USB ID pairs in the catalog include unverified rules.
 
 ## Get started
 
-1. Open **Releases → v0.4.0 → Assets** in this repository. Look for the pre-release if the latest stable build is older. Download **`PeriGauge-0.4.0-win64.exe`**. It includes all four languages and runs without installing Python.
+1. Use the download link above or choose `PeriGauge-0.4.0-win64.exe` under **Releases → v0.4.0 → Assets**. The EXE includes all four languages. No Python installation is needed.
 2. Save the EXE in a permanent folder. This preview is unsigned. Check the source of the download. To verify the file, download `PeriGauge-0.4.0-SHA256.txt` and run the command below in PowerShell in the same folder. Stop if the hash differs from the entry for that filename.
 3. Plug in the receiver, turn the peripheral on and select its 2.4 GHz mode. Double-click the EXE. After the first scan, the dashboard refreshes every minute by default. Press **F5** or click **Refresh** for an immediate reading.
 4. PeriGauge initially follows the Windows display language and defaults to English for other languages. In the lime bar, use the selector to the left of the refresh interval to choose **简体中文 / 日本語 / English / 한국어**. Close Profiles and Power & alerts first. Your choice is saved and device names stay as supplied.

@@ -1,24 +1,30 @@
-# PeriGauge
+# PeriGauge · Windows 无线外设电量监控
+
+**简体中文**　·　[日本語](docs/README.ja.md)　·　[English](docs/README.en.md)　·　[한국어](docs/README.ko.md)
 
 [![Windows 自动检查](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml)
 [![最新版本（含预发布）](https://img.shields.io/github/v/release/Akkitoe/PeriGauge?include_prereleases&color=cfff00&label=version)](https://github.com/Akkitoe/PeriGauge/releases)
 [![所有附件累计下载次数](https://img.shields.io/github/downloads/Akkitoe/PeriGauge/total?color=cfff00&label=downloads)](https://github.com/Akkitoe/PeriGauge/releases)
 
-**简体中文**　·　[日本語](docs/README.ja.md)　·　[English](docs/README.en.md)　·　[한국어](docs/README.ko.md)
+在一个窗口查看无线鼠标、键盘和耳机的电量。支持部分 **2.4 GHz 接收器**和带电池字段的 **标准 HID 设备**。在系统托盘看百分比，电量低时收到提醒。Windows 保存的蓝牙记录单独显示。
 
-**Windows 无线外设电量面板**　·　[v0.4.0 预发布版](docs/releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](LICENSE)
+**[↓ 下载 Windows x64 免安装版](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-win64.exe)**　·　[v0.4.0 预发布版](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)　·　[SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
 
-**[下载 Windows x64 预发布版](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt) · [构建来源验证](CODE_SIGNING.md#build-provenance)
+Windows 10 / 11 x64　·　[MIT](LICENSE)　·　未签名　·　[核对来源](CODE_SIGNING.md)
 
-鼠标还有多少电，耳机是否在充电？PeriGauge 把支持的 2.4 GHz 接收器和标准 HID 设备放在同一块面板上。运行时可以把百分比留在系统托盘，电量低时收到提醒。Windows 保存的蓝牙读数单独列出，方便核对上次记录时间。
+<p align="center">
+  <a href="docs/dashboard.png"><img src="docs/images/zh/demo.gif" width="480" alt="刷新后从两台设备切换到四台，并打开续航曲线"></a>
+</p>
 
-<p align="center"><img src="docs/dashboard.png" alt="两台设备的简体中文面板，底部可切换语言和刷新间隔" width="515"></p>
+演示使用模拟读数。键盘和手柄仅展示多设备布局。 [查看静态截图](docs/dashboard.png)
 
-> 本页是程序实际窗口截图，设备组合、读数和曲线均为演示数据。键盘和手柄是布局示例。具体支持情况见[设备目录](docs/compatibility.md)。
+**[查找支持的设备](docs/compatibility.md)**　·　[反馈型号或读数](https://github.com/Akkitoe/PeriGauge/issues/new?template=device.yml)
+
+已在 Razer DeathAdder V2 X HyperSpeed 和 HECATE G5 Max 无线版上读到电量。目录中的 136 组 USB 标识包含待验证规则。
 
 ## 第一次使用
 
-1. 在本仓库 **Releases** 中打开 **v0.4.0**。若最新稳定版仍是旧版，请展开预发布条目。到 **Assets** 下载 `PeriGauge-0.4.0-win64.exe`，普通用户只需要这一个程序，四种语言均已内置。
+1. 使用上方下载按钮获取 `PeriGauge-0.4.0-win64.exe`，也可在 **Releases → v0.4.0 → Assets** 中找到它。一个文件内置四种语言，无需安装 Python。
 2. 把 EXE 放到准备长期保留的文件夹。此预发布版未签名，请确认下载来源。可以同时下载 `PeriGauge-0.4.0-SHA256.txt`，在下载目录打开 PowerShell，核对下方命令的结果与清单中同名文件的值。若不一致，请停止运行。
 3. 插好接收器，打开外设并切换到对应的 2.4 GHz 模式。双击 EXE，等待首次扫描。默认每分钟刷新一次，按 **F5** 或点击「立即刷新」可立刻重读。
 4. 初次启动跟随 Windows 显示语言，未匹配时使用英文。在底部黄绿色栏的刷新间隔左侧选择 **简体中文 / 日本語 / English / 한국어**，选择会保存。若其他设置窗口已打开，请先关闭它们。切换语言不会改设备原名。

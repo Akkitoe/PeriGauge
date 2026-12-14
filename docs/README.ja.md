@@ -1,24 +1,30 @@
-# PeriGauge
+# PeriGauge · Windows 用ワイヤレス機器のバッテリー残量モニター
+
+[简体中文](../README.md)　·　**日本語**　·　[English](README.en.md)　·　[한국어](README.ko.md)
 
 [![Windows テスト](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml)
 [![プレリリースを含む最新バージョン](https://img.shields.io/github/v/release/Akkitoe/PeriGauge?include_prereleases&color=cfff00&label=version)](https://github.com/Akkitoe/PeriGauge/releases)
 [![全ファイルの累計ダウンロード数](https://img.shields.io/github/downloads/Akkitoe/PeriGauge/total?color=cfff00&label=downloads)](https://github.com/Akkitoe/PeriGauge/releases)
 
-[简体中文](../README.md)　·　**日本語**　·　[English](README.en.md)　·　[한국어](README.ko.md)
+ワイヤレスマウス、キーボード、ヘッドセットの電池残量をひとつの画面で確認できます。対応する **2.4 GHz レシーバー**と **標準 HID の電池残量フィールド**から読み取り、タスクトレイに残量を表示します。残量低下の通知にも対応し、Windows が保存した Bluetooth の記録は別のタブに表示します。
 
-**ワイヤレス周辺機器のバッテリー残量を一覧表示**　·　[v0.4.0 プレビュー版](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
+**[↓ Windows x64 版をダウンロード（インストール不要）](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-win64.exe)**　·　[v0.4.0 プレビュー版](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)　·　[SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
 
-**[Windows x64 プレビュー版をダウンロード](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt) · [ビルドの出所を確認](../CODE_SIGNING.md#build-provenance)
+Windows 10 / 11 x64　·　[MIT](../LICENSE)　·　未署名　·　[ファイルの検証](../CODE_SIGNING.md)
 
-マウスの残量とヘッドセットの充電状態を、ひとつの画面で確認できます。PeriGauge は対応する 2.4 GHz レシーバーと標準 HID のバッテリー情報を読み取ります。タスクトレイで残量を確認したり、残量低下の通知を受け取ったりできます。Windows が保存した Bluetooth の残量は、記録時刻とともに別のタブに表示します。
+<p align="center">
+  <a href="images/ja/dashboard.png"><img src="images/ja/demo.gif" width="480" alt="更新して表示が 2 台から 4 台に変わり、残量の履歴を開く様子"></a>
+</p>
 
-<p align="center"><img src="images/ja/dashboard.png" alt="日本語版のメイン画面。下部の更新間隔の左側で言語を切り替えられます" width="515"></p>
+表示例にはサンプルデータを使用しています。キーボードとゲームパッドはレイアウトの例です。 [静止画を見る](images/ja/dashboard.png)
 
-> 画像はサンプルデータを使った実際のアプリ画面です。キーボードとゲームパッドは表示例です。[対応機器一覧](compatibility.md)で登録状況と実機確認の範囲をご覧ください。
+**[対応機器一覧](compatibility.md)**　·　[機種や表示の問題を報告](https://github.com/Akkitoe/PeriGauge/issues/new?template=device.yml)
+
+Razer DeathAdder V2 X HyperSpeed と HECATE G5 Max ワイヤレス版で残量を確認しました。登録済みの USB ID 136 組には未検証のものも含まれます。
 
 ## はじめに
 
-1. このリポジトリの **Releases → v0.4.0 → Assets** を開き、**`PeriGauge-0.4.0-win64.exe`** をダウンロードします。安定版が古い場合はプレリリースの一覧をご確認ください。4 言語に対応しており、Python のインストールは不要です。
+1. 上のリンクまたは **Releases → v0.4.0 → Assets** から `PeriGauge-0.4.0-win64.exe` をダウンロードします。4 言語に対応しており、Python のインストールは不要です。
 2. EXE を今後も使うフォルダーに保存します。このプレビュー版にはコード署名がありません。配布元をご確認ください。`PeriGauge-0.4.0-SHA256.txt` もダウンロードし、同じフォルダーで PowerShell を開いて下のコマンドを実行すると、ファイルを照合できます。同じファイル名のハッシュ値と一致しない場合は実行を中止してください。
 3. レシーバーを接続し、周辺機器の電源を入れて 2.4 GHz モードに切り替えます。EXE をダブルクリックして初回のスキャンを待ちます。初期設定では 1 分ごとに更新されます。すぐに確認するには **F5** キーを押すか「今すぐ更新」をクリックします。
 4. 初回は Windows の表示言語に従い、対応していない言語では英語になります。画面下部の黄緑色のバーで、更新間隔の左側から **简体中文 / 日本語 / English / 한국어** を選びます。「プロファイル」と「履歴と通知」のウィンドウは先に閉じてください。選んだ言語は保存され、機器名は元の表記のままです。

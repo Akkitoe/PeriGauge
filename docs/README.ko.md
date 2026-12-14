@@ -1,24 +1,30 @@
-# PeriGauge
+# PeriGauge · Windows용 무선 주변기기 배터리 모니터
+
+[简体中文](../README.md)　·　[日本語](README.ja.md)　·　[English](README.en.md)　·　**한국어**
 
 [![Windows 검사](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml)
 [![사전 릴리스를 포함한 최신 버전](https://img.shields.io/github/v/release/Akkitoe/PeriGauge?include_prereleases&color=cfff00&label=version)](https://github.com/Akkitoe/PeriGauge/releases)
 [![전체 첨부 파일 누적 다운로드 수](https://img.shields.io/github/downloads/Akkitoe/PeriGauge/total?color=cfff00&label=downloads)](https://github.com/Akkitoe/PeriGauge/releases)
 
-[简体中文](../README.md)　·　[日本語](README.ja.md)　·　[English](README.en.md)　·　**한국어**
+무선 마우스, 키보드, 헤드셋의 배터리 잔량을 한 화면에서 확인하세요. 지원되는 **2.4 GHz 수신기**와 **표준 HID 배터리 필드**에서 값을 읽어 시스템 트레이에 표시하고 잔량이 부족하면 알려 줍니다. Windows에 저장된 블루투스 기록은 별도 탭에 표시합니다.
 
-**Windows용 무선 주변기기 배터리 모니터**　·　[v0.4.0 미리 보기](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
+**[↓ Windows x64 무설치 버전 다운로드](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-win64.exe)**　·　[v0.4.0 미리 보기](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)　·　[SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
 
-**[Windows x64 미리 보기 버전 다운로드](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt) · [빌드 출처 확인](../CODE_SIGNING.md#build-provenance)
+Windows 10 / 11 x64　·　[MIT](../LICENSE)　·　서명되지 않음　·　[다운로드 검증](../CODE_SIGNING.md)
 
-마우스 배터리가 얼마나 남았는지, 헤드셋이 충전 중인지 한 화면에서 확인하세요. PeriGauge는 지원되는 2.4 GHz 수신기와 표준 HID 기기의 배터리 정보를 읽습니다. 시스템 트레이에서 잔량을 확인하고 배터리가 부족할 때 알림을 받을 수 있습니다. Windows에 저장된 블루투스 잔량은 기록 시각과 함께 별도 탭에 표시됩니다.
+<p align="center">
+  <a href="images/ko/dashboard.png"><img src="images/ko/demo.gif" width="480" alt="새로 고침 후 기기가 두 대에서 네 대로 늘어나고 배터리 기록을 여는 모습"></a>
+</p>
 
-<p align="center"><img src="images/ko/dashboard.png" alt="기기 두 대가 연결된 한국어 화면. 하단 새로 고침 간격 왼쪽에서 언어를 바꿀 수 있습니다" width="515"></p>
+예시 데이터를 사용한 화면입니다. 키보드와 게임패드는 배치를 보여 주기 위한 예시입니다. [정지 화면 보기](images/ko/dashboard.png)
 
-> 실제 Windows 앱에 예시 데이터를 넣어 캡처한 화면입니다. 충전 곡선은 모의 데이터이며 키보드와 게임패드는 배치 예시입니다. 모델별 등록 및 검증 상태는 [기기 목록](compatibility.md)에서 확인하세요.
+**[지원 기기 확인](compatibility.md)**　·　[기기 또는 잔량 오류 제보](https://github.com/Akkitoe/PeriGauge/issues/new?template=device.yml)
+
+Razer DeathAdder V2 X HyperSpeed와 HECATE G5 Max 무선 버전에서 잔량을 직접 확인했습니다. 등록된 USB ID 조합 136개에는 검증 대기 중인 항목도 있습니다.
 
 ## 처음 사용하기
 
-1. 저장소의 **Releases → v0.4.0 → Assets**에서 **`PeriGauge-0.4.0-win64.exe`**를 다운로드합니다. 최신 안정 버전이 더 오래됐다면 사전 릴리스 목록을 확인하세요. 파일 하나에 네 언어가 모두 들어 있으며 Python을 따로 설치할 필요가 없습니다.
+1. 위 다운로드 링크 또는 **Releases → v0.4.0 → Assets**에서 `PeriGauge-0.4.0-win64.exe`를 받으세요. 네 언어가 모두 들어 있으며 Python을 따로 설치할 필요가 없습니다.
 2. EXE를 계속 사용할 폴더에 저장합니다. 이 미리 보기 버전에는 코드 서명이 없으므로 배포 출처를 확인하세요. `PeriGauge-0.4.0-SHA256.txt`도 다운로드한 뒤 같은 폴더에서 PowerShell을 열고 아래 명령을 실행하면 파일을 검증할 수 있습니다. 같은 파일 이름의 해시값과 일치하지 않으면 실행하지 마세요.
 3. 수신기를 연결하고 주변기기의 전원을 켠 뒤 2.4 GHz 모드를 선택합니다. EXE를 두 번 클릭하고 첫 검색이 끝날 때까지 기다립니다. 기본 갱신 주기는 1분입니다. 바로 확인하려면 **F5**를 누르거나 **새로 고침**을 클릭합니다.
 4. 처음에는 Windows 표시 언어를 따르며 지원하지 않는 언어에서는 영어로 열립니다. **프로필**과 **기록 및 알림** 창을 닫고 하단 연두색 막대에서 새로 고침 간격 왼쪽의 **简体中文 / 日本語 / English / 한국어** 중 하나를 고릅니다. 선택한 언어는 저장되며 기기 이름은 원래 표기를 유지합니다.
