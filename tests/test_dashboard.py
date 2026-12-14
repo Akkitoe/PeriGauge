@@ -94,8 +94,18 @@ class PanelTests(unittest.TestCase):
                         self.assertEqual(app.refresh.winfo_rooty(), footer)
                         self.assertEqual(canvas.yview()[1] < 1, count > 4)
                         if count == 1:
+                            # Short runner displays cap the hero by height. Check both
+                            # the available space and its emphasis over the two-row view.
                             x1, _, x2, _ = canvas.bbox("percentage")
-                            self.assertGreater(x2 - x1, canvas.winfo_width() * 0.5)
+                            hero_width = x2 - x1
+                            minimum = min(canvas.winfo_width() * 0.5, canvas.winfo_height() * 0.7)
+                            self.assertGreater(hero_width, minimum)
+                            self.assertGreaterEqual(x1, 0)
+                            self.assertLessEqual(x2, canvas.winfo_width())
+                        if count == 2:
+                            first, _ = canvas.find_withtag("percentage")
+                            x1, _, x2, _ = canvas.bbox(first)
+                            self.assertGreater(hero_width, 1.5 * (x2 - x1))
                         if count > 4:
                             canvas.yview_moveto(1)
                             self.assertGreater(canvas.yview()[0], 0)
