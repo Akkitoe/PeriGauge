@@ -1,10 +1,14 @@
 # PeriGauge
 
+[![Windows テスト](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml)
+[![プレリリースを含む最新バージョン](https://img.shields.io/github/v/release/Akkitoe/PeriGauge?include_prereleases&color=cfff00&label=version)](https://github.com/Akkitoe/PeriGauge/releases)
+[![全ファイルの累計ダウンロード数](https://img.shields.io/github/downloads/Akkitoe/PeriGauge/total?color=cfff00&label=downloads)](https://github.com/Akkitoe/PeriGauge/releases)
+
 [简体中文](../README.md)　·　**日本語**　·　[English](README.en.md)　·　[한국어](README.ko.md)
 
 **ワイヤレス周辺機器のバッテリー残量を一覧表示**　·　[v0.4.0 プレビュー版](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
 
-**[Windows x64 プレビュー版をダウンロード](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
+**[Windows x64 プレビュー版をダウンロード](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt) · [ビルドの出所を確認](../CODE_SIGNING.md#build-provenance)
 
 マウスの残量とヘッドセットの充電状態を、ひとつの画面で確認できます。PeriGauge は対応する 2.4 GHz レシーバーと標準 HID のバッテリー情報を読み取ります。タスクトレイで残量を確認したり、残量低下の通知を受け取ったりできます。Windows が保存した Bluetooth の残量は、記録時刻とともに別のタブに表示します。
 

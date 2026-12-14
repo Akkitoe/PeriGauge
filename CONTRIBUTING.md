@@ -16,7 +16,23 @@ python -m build --wheel
 python -m scripts.freeze
 ```
 
-构建脚本读取标准 Windows Python 安装的 LICENSE.txt、Tk 8.6 授权文件和 PyInstaller 的 COPYING.txt。当前仓库附带 Tcl 8.6.15 的许可。变更运行环境时请核对对应版本。构建产物默认在 dist 目录，CI 只生成附件，不自动发布。
+构建脚本读取标准 Windows Python 安装的 LICENSE.txt、Tk 8.6 授权文件和 PyInstaller 的 COPYING.txt。当前仓库附带 Tcl 8.6.15 的许可。变更运行环境时请核对对应版本。构建产物默认在 dist 目录。
+
+## 发布 Windows 预览版
+
+1. 更新 `perigauge/__init__.py` 中的三段版本号，同时更新四种语言的指南、下载链接与更新记录。参照 [v0.4.0 示例](docs/releases/v0.4.0.md) 编写 `docs/releases/vX.Y.Z.md`，标题中单独写出标签。检查文件名、截图和签名说明。
+2. 合并到 `main`，等待 [Windows checks](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml) 通过。可在 Actions 手动运行主分支工作流演练。下载 `release-bundle-*`，核对包内的 `notes.md` 和 `files/`。主分支只生成候选文件及来源证明。外部拉取请求只有只读检查。
+3. 确认准备公开后，在通过检查的提交上创建并单独推送新的 `vX.Y.Z` 标签。下面的命令会触发公开预发布，请先核对版本并确保标签从未使用。
+
+```powershell
+$tag = "v$(python -m perigauge --version)"
+git tag -a $tag -m "PeriGauge $tag"
+if ($LASTEXITCODE -eq 0) { git push origin "refs/tags/$tag" }
+```
+
+标签工作流重新构建 EXE 和 wheel，从同一提交导出源码 ZIP，生成 SHA-256 清单并验证四份[构建来源证明](CODE_SIGNING.md#build-provenance)。上传到草稿后，工作流核对 GitHub 返回的四个文件哈希与标签所指提交，全部一致才公开为预发布版。此操作不会自动设为稳定版。
+
+如已有同名草稿或公开版本，工作流停止，不覆盖附件。若上传失败，检查 Actions 日志和对应草稿，不要移动已发布的标签。已经发布的文件应保留，修订内容使用新的版本号。
 
 ## 两种适配方式
 

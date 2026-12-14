@@ -1,10 +1,14 @@
 # PeriGauge
 
+[![Windows checks](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml)
+[![Latest version including prereleases](https://img.shields.io/github/v/release/Akkitoe/PeriGauge?include_prereleases&color=cfff00&label=version)](https://github.com/Akkitoe/PeriGauge/releases)
+[![Total asset downloads](https://img.shields.io/github/downloads/Akkitoe/PeriGauge/total?color=cfff00&label=downloads)](https://github.com/Akkitoe/PeriGauge/releases)
+
 [简体中文](../README.md)　·　[日本語](README.ja.md)　·　**English**　·　[한국어](README.ko.md)
 
 **A battery dashboard for wireless peripherals**　·　[v0.4.0 preview](releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](../LICENSE)
 
-**[Download the Windows x64 preview](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
+**[Download the Windows x64 preview](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt) · [Verify build provenance](../CODE_SIGNING.md#build-provenance)
 
 Check your mouse battery and headset charge from one window. PeriGauge reads supported 2.4 GHz receivers and standard HID battery fields, keeps percentages in the system tray and can alert you before a battery runs out. A separate Bluetooth tab shows when Windows last recorded a reading.
 

@@ -1,10 +1,14 @@
 # PeriGauge
 
+[![Windows 自动检查](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akkitoe/PeriGauge/actions/workflows/ci.yml)
+[![最新版本（含预发布）](https://img.shields.io/github/v/release/Akkitoe/PeriGauge?include_prereleases&color=cfff00&label=version)](https://github.com/Akkitoe/PeriGauge/releases)
+[![所有附件累计下载次数](https://img.shields.io/github/downloads/Akkitoe/PeriGauge/total?color=cfff00&label=downloads)](https://github.com/Akkitoe/PeriGauge/releases)
+
 **简体中文**　·　[日本語](docs/README.ja.md)　·　[English](docs/README.en.md)　·　[한국어](docs/README.ko.md)
 
 **Windows 无线外设电量面板**　·　[v0.4.0 预发布版](docs/releases/v0.4.0.md)　·　Windows 10 / 11 x64　·　[MIT](LICENSE)
 
-**[下载 Windows x64 预发布版](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt)
+**[下载 Windows x64 预发布版](https://github.com/Akkitoe/PeriGauge/releases/tag/v0.4.0)** · [SHA-256](https://github.com/Akkitoe/PeriGauge/releases/download/v0.4.0/PeriGauge-0.4.0-SHA256.txt) · [构建来源验证](CODE_SIGNING.md#build-provenance)
 
 鼠标还有多少电，耳机是否在充电？PeriGauge 把支持的 2.4 GHz 接收器和标准 HID 设备放在同一块面板上。运行时可以把百分比留在系统托盘，电量低时收到提醒。Windows 保存的蓝牙读数单独列出，方便核对上次记录时间。
 
