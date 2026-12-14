@@ -12,6 +12,7 @@ if sys.platform != "win32":
     raise unittest.SkipTest("GUI requires Windows")
 
 import tkinter as tk
+from tkinter import font
 
 from perigauge import gui, library
 from perigauge.core import Reading, Snapshot
@@ -19,6 +20,51 @@ from perigauge.insights import Options
 
 
 class PanelTests(unittest.TestCase):
+    def test_header_has_partial_coverage_on_both_diagonals(self):
+        from perigauge.design import masthead
+
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        canvas = tk.Canvas(root)
+        for width, height in ((846, 130), (670, 142)):
+            masthead(canvas, width, height)
+            items = [i for i in canvas.find_all() if canvas.type(i) == "image"]
+            self.assertTrue(items, "No antialiased artwork")
+            image = canvas.itemcget(items[0], "image")
+            for start, end in ((0.41, 0.56), (0.88, 1)):
+                colors = {
+                    root.tk.call(image, "get", x, height // 2)
+                    for x in range(int(start * width), int(end * width))
+                }
+                self.assertGreater(len(colors), 2)
+
+    def test_headset_mixed_script_weights_and_fit(self):
+        from perigauge.design import DISPLAY, FONT, MONO, setup
+        from perigauge.readout import Readout
+
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        canvas = Readout(root, setup(root), lambda _: None)
+        for text, family, tag in [
+            ("EDIFIER W820NB 双金标版 HANDS-FREE AG", DISPLAY, "name"),
+            ("Windows 蓝牙  /  系统记录", MONO, "metadata"),
+        ]:
+            canvas.line_text(4, 30, text, family, 28, limit=470, tag=tag)
+            items = canvas.find_withtag(tag)
+            self.assertEqual("".join(canvas.itemcget(i, "text") for i in items), text)
+            self.assertLessEqual(canvas.bbox(tag)[2], 476)
+            item = next(
+                i
+                for i in items
+                if "双" in canvas.itemcget(i, "text") or "蓝" in canvas.itemcget(i, "text")
+            )
+            face = font.nametofont(canvas.itemcget(item, "font"), root=root)
+            self.assertIn(face.cget("family"), (FONT, "Noto Sans SC Black"))
+            if tag == "name":
+                self.assertEqual(face.cget("weight"), "bold")
+
     def test_live_count_changes_layout_without_moving_controls(self):
         root = tk.Tk()
         root.attributes("-alpha", 0)

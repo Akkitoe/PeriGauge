@@ -1,4 +1,4 @@
-# PeriGauge v0.3.0 (pre-release)
+# PeriGauge v0.3.1 (pre-release)
 
 The dashboard emphasizes one reading, splits two evenly, and uses compact rows for three or more. Scroll the list when more than four devices are shown. Hover over a device to see the full name and details.
 

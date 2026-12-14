@@ -1,6 +1,6 @@
 # PeriGauge
 
-**Windows 无线外设电量面板** · [v0.3.0 预发布版](docs/releases/v0.3.0.md) · MIT · Python 标准库
+**Windows 无线外设电量面板** · [v0.3.1 预发布版](docs/releases/v0.3.1.md) · MIT · Python 标准库
 
 集中查看鼠标、键盘、耳机的电量。程序把实时电量和蓝牙历史记录分开显示。可选启用本地历史、低电量提醒和只读 API。可用 JSON 为符合条件的新设备添加读取规则。
 
@@ -12,7 +12,7 @@
 
 ## 启动
 
-- **免安装版** 在 Windows 10/11 x64 双击 `PeriGauge-0.3.0-win64.exe`。程序未做代码签名。首次运行可能需要等待几秒钟。请只使用来自可信来源的文件。
+- **免安装版** 在 Windows 10/11 x64 双击 `PeriGauge-0.3.1-win64.exe`。程序未做代码签名。首次运行可能需要等待几秒钟。请只使用来自可信来源的文件。
 - **源码版** 需要带 Tk 的 64 位 Python 3.11–3.14。完整解压后双击 `Start.cmd`，或从根目录运行 `python -m perigauge`。无需另装运行依赖。
 - **Python 包** 可在虚拟环境中用 `python -m pip install .` 安装，然后运行 `perigauge` 或 `perigauge-gui`。
 
@@ -59,7 +59,7 @@
 | `python -m perigauge --diagnose` | 仅枚举接口规格，不发厂商查询 |
 | `python -m perigauge --standard-only` | 跳过内置厂商查询和社区读取，保留标准 HID 与蓝牙记录 |
 | `python -m perigauge --tray` | 直接进入托盘 |
-| `PeriGauge-0.3.0-win64.exe --licenses` | 阅读随 EXE 打包的许可证 |
+| `PeriGauge-0.3.1-win64.exe --licenses` | 阅读随 EXE 打包的许可证 |
 
 窗口版 EXE 使用 `--once`、`--json` 或 `--diagnose` 时另加 `--output 文件名`，只创建新文件。一次性 CLI 不写历史。已有面板运行时再次启动会激活已有窗口，切换启动模式前请先退出。
 

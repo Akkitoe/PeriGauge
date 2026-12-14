@@ -5,6 +5,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import font, ttk
 
+from .artwork import paint
 from .display import pixels
 
 BG = "#050505"
@@ -17,6 +18,7 @@ RULE = "#62645f"
 FONT = "Microsoft YaHei UI"
 MONO = "Consolas"
 DISPLAY = "Impact"
+CJK_DISPLAY = "Noto Sans SC Black"
 NUMBER = "Arial Black"
 ICON = Path(__file__).with_name("perigauge.ico")
 
@@ -85,7 +87,10 @@ def setup(root):
     style.map("Vertical.TScrollbar", background=[("active", LIME)])
     # Keep names legible on Windows editions with a reduced set of Latin fonts.
     available = set(font.families(root))
-    return {face: face if face in available else FONT for face in (DISPLAY, MONO, NUMBER, FONT)}
+    return {
+        face: face if face in available else FONT
+        for face in (DISPLAY, MONO, NUMBER, FONT, CJK_DISPLAY)
+    }
 
 
 def label(parent, text, size=10, color=INK, bold=False, **opts):
@@ -151,19 +156,17 @@ def check(parent, text, variable, command=None):
     return control
 
 
-def mark(canvas, x, y, side, color=LIME):
+def mark(x, y, side, color=LIME):
     for i in range(3):
         left = x + side * i * 0.31
-        canvas.create_polygon(
-            left + side * 0.065,
-            y + side * 0.20,
-            left + side * 0.335,
-            y + 0.06 * side,
-            left + side * 0.27,
-            y + side * 0.80,
-            left,
-            y + 0.94 * side,
-            fill=color,
+        yield (
+            [
+                (left + side * 0.065, y + side * 0.20),
+                (left + side * 0.335, y + side * 0.06),
+                (left + side * 0.27, y + side * 0.80),
+                (left, y + side * 0.94),
+            ],
+            color,
         )
 
 
@@ -173,7 +176,7 @@ def section(parent, title, subtitle, accent=LIME):
     size = pixels(parent, 42)
     canvas = tk.Canvas(bar, bg=BG, highlightthickness=0, width=size, height=size)
     canvas.pack(side="right")
-    mark(canvas, 0, 0, size, accent)
+    paint(canvas, size, size, list(mark(0, 0, size, accent)))
     tk.Label(bar, text=title, font=(DISPLAY, 26), bg=BG, fg=accent).pack(side="left")
     label(bar, subtitle, 11, INK, True).pack(side="left", padx=12)
     tk.Frame(parent, height=1, bg=RULE).pack(fill="x", pady=(0, 6))
@@ -181,7 +184,7 @@ def section(parent, title, subtitle, accent=LIME):
 
 def masthead(canvas, width, height):
     """Original geometric letterforms on a 36 × 100 unit grid."""
-    canvas.delete("all")
+    shapes = []
     top = height * 0.065
     h = height - top * 2
     word = "PERIGAUGE"
@@ -190,17 +193,10 @@ def masthead(canvas, width, height):
     left = 0
 
     def polygon(*points, fill=LIME):
-        canvas.create_polygon(*[(left + x * unit, top + y * h / 100) for x, y in points], fill=fill)
+        shapes.append(([(left + x * unit, top + y * h / 100) for x, y in points], fill))
 
     def box(x, y, w, v, fill=LIME):
-        canvas.create_rectangle(
-            left + x * unit,
-            top + y * h / 100,
-            left + w * unit,
-            top + v * h / 100,
-            outline="",
-            fill=fill,
-        )
+        polygon((x, y), (w, y), (w, v), (x, v), fill=fill)
 
     for letter, width_units in zip(word, glyph_widths):
         if letter in "PR":
@@ -270,4 +266,5 @@ def masthead(canvas, width, height):
             )
         left += (width_units + 5) * unit
     side = min(h, width * 0.20)
-    mark(canvas, width - side, (height - side) / 2, side)
+    shapes.extend(mark(width - side, (height - side) / 2, side))
+    paint(canvas, width, height, shapes)

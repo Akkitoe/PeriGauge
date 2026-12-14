@@ -1,10 +1,14 @@
 """Responsive, type-led battery readout. The canvas owns only the scrolling region."""
 
+import re
 import tkinter as tk
 from tkinter import font
 
-from .design import BG, DISPLAY, FAINT, FONT, INK, LIME, MONO, NUMBER, RED, RULE
+from .design import BG, CJK_DISPLAY, DISPLAY, FAINT, FONT, INK, LIME, MONO, NUMBER, RED, RULE
 from .display import pixels
+
+# Keep full-width punctuation with its CJK neighbours.
+CJK = re.compile(r"([\u2e80-\u9fff\uf900-\ufaff\uff01-\uff60\U00020000-\U000323af]+)")
 
 
 def status(row, threshold):
@@ -76,6 +80,9 @@ class Readout(tk.Canvas):
     def line_text(
         self, x, y, text, family, size, color=INK, anchor="w", limit=None, bold=False, tag="detail"
     ):
+        if family in (DISPLAY, MONO) and CJK.search(text):
+            self.mixed_text(x, y, text, family, size, color, anchor, limit, tag)
+            return
         f = self.face(family, size, bold)
         if limit and f.measure(text) > limit:
             size = max(size * 0.71, size * limit / f.measure(text))
@@ -86,6 +93,41 @@ class Readout(tk.Canvas):
                     text = text[:-1]
                 text += "…"
         self.create_text(x, y, anchor=anchor, text=text, fill=color, font=f, tags=tag)
+
+    def mixed_text(self, x, y, text, family, size, color, anchor, limit, tag):
+        # Match the ideograph height to Impact's capitals, not its full line box.
+        title = family == DISPLAY
+
+        def layout(value, px):
+            latin = self.face(family, px)
+            cjk = self.face(CJK_DISPLAY if title else FONT, px * (0.89 if title else 0.94), title)
+            runs = []
+            for index, part in enumerate(CJK.split(value)):
+                if part:
+                    face = cjk if index % 2 else latin
+                    runs.append((part, face, face.measure(part)))
+            return runs, sum(run[2] for run in runs)
+
+        runs, width = layout(text, size)
+        if limit and width > limit:
+            size = max(size * 0.71, size * limit / width)
+            runs, width = layout(text, size)
+            if width > limit:
+                lo, hi = 0, len(text)
+                while lo + 1 < hi:
+                    mid = (lo + hi) // 2
+                    if layout(text[:mid] + "…", size)[1] <= limit:
+                        lo = mid
+                    else:
+                        hi = mid
+                runs, width = layout(text[:lo] + "…", size)
+        if anchor == "e":
+            x -= width
+        elif anchor == "center":
+            x -= width / 2
+        for part, face, advance in runs:
+            self.create_text(x, y, anchor="w", text=part, font=face, fill=color, tags=tag)
+            x += advance
 
     def meter(self, x, y, width, level, color, scale, compact):
         stroke = max(2, round((6 if compact else 9) * scale))
