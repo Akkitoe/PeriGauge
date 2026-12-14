@@ -10,6 +10,27 @@ from pathlib import Path
 from perigauge import __version__
 
 
+def windows_version(version):
+    """Generate PyInstaller's Windows resource using the package version."""
+    numbers = tuple(map(int, version.split("."))) + (0,)
+    if len(numbers) != 4 or not all(0 <= n <= 65535 for n in numbers):
+        raise ValueError("Expected three 16-bit version components")
+    return f"""VSVersionInfo(
+    ffi=FixedFileInfo(filevers={numbers}, prodvers={numbers}, mask=63, flags=0,
+                      OS=0x40004, fileType=1, subtype=0, date=(0, 0)),
+    kids=[
+        StringFileInfo([StringTable('040904B0', [
+            StringStruct('ProductName', 'PeriGauge'),
+            StringStruct('FileDescription', 'PeriGauge wireless peripheral battery monitor'),
+            StringStruct('FileVersion', '{version}'),
+            StringStruct('ProductVersion', '{version}'),
+            StringStruct('OriginalFilename', 'PeriGauge-{version}-win64.exe')
+        ])]),
+        VarFileInfo([VarStruct('Translation', [1033, 1200])])
+    ]
+)"""
+
+
 def build():
     root = Path(__file__).resolve().parents[1]
     prefix = Path(sys.base_prefix)
@@ -25,6 +46,8 @@ def build():
         terms,
     ]
     with tempfile.TemporaryDirectory() as tmp:
+        resource = Path(tmp) / "version.txt"
+        resource.write_text(windows_version(__version__), encoding="utf8")
         credits = Path(tmp) / "licenses.txt"
         credits.write_text(
             "\n\n".join(f"=== {p.name} ===\n" + p.read_text(encoding="utf-8") for p in documents),
@@ -37,6 +60,8 @@ def build():
                 "PyInstaller",
                 "--onefile",
                 "--windowed",
+                "--version-file",
+                str(resource),
                 "--icon",
                 str(root / "perigauge/perigauge.ico"),
                 "--add-data",

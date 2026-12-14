@@ -84,3 +84,5 @@ Get-FileHash .\PeriGauge-0.4.0-win64.exe -Algorithm SHA256
 [기여 방법](../CONTRIBUTING.md) · [변경 기록](../CHANGELOG.md) · [출처 및 감사의 글](../NOTICE.md) · [MIT 라이선스](../LICENSE)
 
 PeriGauge는 독립 프로젝트이며 기재된 브랜드와 제휴 관계가 없습니다.
+
+[Code signing policy](../CODE_SIGNING.md) · v0.4.0은 서명되지 않았습니다. 이후 버전부터 서명을 도입할 예정입니다.

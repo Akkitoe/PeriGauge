@@ -84,3 +84,5 @@ Get-FileHash .\PeriGauge-0.4.0-win64.exe -Algorithm SHA256
 [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [来源与致谢](NOTICE.md) · [MIT 许可证](LICENSE)
 
 PeriGauge 是独立项目，与所列品牌无官方隶属关系。
+
+[Code signing policy](CODE_SIGNING.md) · v0.4.0 未签名，签名计划仅适用于未来版本。

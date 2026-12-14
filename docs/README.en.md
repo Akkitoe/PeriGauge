@@ -84,3 +84,5 @@ For source builds, use 64-bit Python 3.11–3.14 with Tk. Extract `PeriGauge-0.4
 [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md) · [Credits](../NOTICE.md) · [MIT license](../LICENSE)
 
 PeriGauge is an independent project unaffiliated with the listed brands.
+
+[Code signing policy](../CODE_SIGNING.md) · v0.4.0 is unsigned. Signing is planned for future releases.
